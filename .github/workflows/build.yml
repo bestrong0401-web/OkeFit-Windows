@@ -1,0 +1,18 @@
+name: Build plugin
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get WebView2 SDK
+        run: nuget install Microsoft.Web.WebView2 -Version 1.0.1901.177 -OutputDirectory "${{ github.workspace }}/nuget" -Source https://api.nuget.org/v3/index.json
+      - run: cmake -B build -A x64 "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=${{ github.workspace }}/nuget"
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OkeFit-Windows
+          path: |
+            build/OkeFit_artefacts/Release/VST3
+            build/OkeFit_artefacts/Release/Standalone
+          if-no-files-found: error
