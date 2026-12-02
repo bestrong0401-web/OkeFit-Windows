@@ -11,17 +11,20 @@
 #include <set>
 
 using APVTS = juce::AudioProcessorValueTreeState;
-static const char* const kKeys[] = { "pocket", "depth", "focus", "speed", "center", "mix", "output", "z0", "z1", "z2", "z3", "z4", "power" };
+static const char* const kKeys[] = { "pocket", "depth", "focus", "natural", "center", "mix", "output",
+    "c0", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "comp", "power" };
+static constexpr int kCap0 = 7, kComp = 7 + ok::kBands, kPower = kComp + 1;
 
 static APVTS::ParameterLayout makeLayout() {
     APVTS::ParameterLayout p;
     auto num = [&p](const juce::String& id, const juce::String& name, float lo, float hi, float def) {
         p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID { id, 1 }, name, juce::NormalisableRange<float>(lo, hi), def));
     };
-    num("pocket", "Pocket", 0, 10, 5); num("depth", "Depth", 0, 12, 6); num("focus", "Focus", 0, 10, 4); num("speed", "Speed", 0, 10, 5);
+    num("pocket", "Pocket", 0, 10, 6); num("depth", "Depth", 0, 12, 6); num("focus", "Focus", 0, 10, 4); num("natural", "Natural", 0, 10, 6);
     num("center", "Center", 0, 10, 5); num("mix", "Mix", 0, 10, 10); num("output", "Output", 0, 10, 8);
-    const char* zn[] = { "Mud", "Body", "Presence", "Sibilance", "Air" }; const float zd[] = { 6, 8, 10, 5, 3 };
-    for (int i = 0; i < ok::kZones; ++i) num("z" + juce::String(i), juce::String("Zone ") + zn[i], 0, 10, zd[i]);
+    const ok::Settings d;
+    for (int i = 0; i < ok::kBands; ++i) num("c" + juce::String(i), "Cut " + juce::String(i + 1), 0, 10, d.cap[i]);
+    p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID { "comp", 1 }, "Compensate", true));
     p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID { "power", 1 }, "Power", true));
     return p;
 }
@@ -68,10 +71,11 @@ public:
     }
     ok::Settings settings() const {
         ok::Settings s;
-        s.pocket = raw[0]->load(); s.depth = raw[1]->load(); s.focus = raw[2]->load(); s.speed = raw[3]->load(); s.center = raw[4]->load();
+        s.pocket = raw[0]->load(); s.depth = raw[1]->load(); s.focus = raw[2]->load(); s.natural = raw[3]->load(); s.center = raw[4]->load();
         s.mix = raw[5]->load(); s.output = raw[6]->load();
-        for (int i = 0; i < ok::kZones; ++i) s.zone[i] = raw[size_t(7 + i)]->load();
-        s.power = raw[12]->load() > 0.5f; s.delta = delta.load();
+        for (int i = 0; i < ok::kBands; ++i) s.cap[i] = raw[size_t(kCap0 + i)]->load();
+        s.comp = raw[size_t(kComp)]->load() > 0.5f; s.power = raw[size_t(kPower)]->load() > 0.5f;
+        s.delta = delta.load(); s.deltaBand = deltaBand.load();
         return s;
     }
     juce::AudioProcessorEditor* createEditor() override;
@@ -92,6 +96,7 @@ public:
     APVTS params;
     ok::Engine engine;
     std::atomic<bool> sidechainOn { false }, delta { false };
+    std::atomic<int> deltaBand { -1 };
 private:
     std::vector<std::atomic<float>*> raw;
     juce::AudioBuffer<float> scratch, voc;
@@ -112,7 +117,7 @@ public:
     ~OkeEditor() override {
         stopTimer();
         for (auto& id : gestures) if (auto* p = proc.params.getParameter(id)) p->endChangeGesture();
-        proc.delta.store(false); // never leave the delta listen mode on with the window closed
+        proc.delta.store(false); proc.deltaBand.store(-1); // never leave the delta listen mode on with the window closed
     }
     void resized() override { web.setBounds(getLocalBounds()); }
 private:
@@ -168,7 +173,7 @@ private:
                 f.getParentDirectory().createDirectory();
                 f.replaceWithText(m.getProperty("text", "[]").toString());
             })
-            .withEventListener("monitor", [this](juce::var m) { proc.delta.store((bool) m.getProperty("delta", false)); })
+            .withEventListener("monitor", [this](juce::var m) { proc.delta.store((bool) m.getProperty("delta", false)); proc.deltaBand.store(juce::jlimit(-1, ok::kBands - 1, (int) m.getProperty("band", -1))); })
             .withEventListener("releaseFocus", [this](juce::var) { releaseKeyboard(false); })
             .withEventListener("space", [this](juce::var) { releaseKeyboard(true); });
     }
@@ -185,7 +190,7 @@ private:
         o->setProperty("params", juce::var(values));
         o->setProperty("vocSpectrum", levels(e.vocTap)); o->setProperty("instSpectrum", levels(e.instTap)); o->setProperty("outSpectrum", levels(e.outTap));
         o->setProperty("presetName", proc.params.state.getProperty("presetName", "").toString());
-        o->setProperty("sampleRate", sr); o->setProperty("delta", proc.delta.load()); o->setProperty("sidechain", proc.sidechainOn.load());
+        o->setProperty("sampleRate", sr); o->setProperty("delta", proc.delta.load()); o->setProperty("deltaBand", proc.deltaBand.load()); o->setProperty("makeup", std::round((double) e.meterMakeup.load() * 100.0) / 100.0); o->setProperty("sidechain", proc.sidechainOn.load());
         juce::Array<juce::var> cut, hit;
         for (int i = 0; i < ok::kBands; ++i) { cut.add(std::round((double) e.meterCut[i].load() * 100.0) / 100.0); hit.add(std::round((double) e.meterHit[i].load() * 100.0) / 100.0); }
         o->setProperty("cut", cut); o->setProperty("hit", hit);

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>OKE FIT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#17110d;font-family:Oswald,"Bahnschrift Condensed","Avenir Next Condensed","Yu Gothic UI","Meiryo","Arial Narrow",sans-serif;color:#231c16;user-select:none;-webkit-user-select:none}
+#root{position:absolute;left:0;top:0;width:1200px;height:980px;transform-origin:0 0;box-sizing:border-box;padding:12px 44px;background:linear-gradient(90deg,#3a2012,#6b3d20 20px,#2c180d 38px,#17110d 38px,#17110d 1162px,#2c180d 1162px,#6b3d20 1180px,#3a2012)}
+#panel{height:100%;box-sizing:border-box;padding:14px 34px;border-radius:6px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.035) 1px 3px),#cfc3a6;box-shadow:inset 0 2px 0 #eee4cc,inset 0 -3px 0 #8f8265;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:flex;align-items:center;gap:6px}.between{justify-content:space-between}
+button{height:38px;min-width:44px;padding:0 10px;font-family:inherit;font-weight:600;font-size:12px;letter-spacing:1px;cursor:pointer;border-radius:4px;border:2px solid #231c16;background:transparent;color:#231c16}
+button[aria-pressed=true]{background:#231c16;color:#f4ecd8}
+button:disabled,input:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+.box{position:relative;border-radius:8px;border:6px solid #3b3631;background:#0e0b09}
+#power{width:44px;height:44px;border-radius:50%;border:5px solid #9a9a95;background:radial-gradient(circle at 35% 30%,#7a4a30,#2a140a)}
+#power[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#ffe3b0,#ff7a1a 45%,#8a2a00);box-shadow:0 0 18px 4px rgba(255,130,30,.6)}
+#delta[aria-pressed=true]{background:#ffc23d;color:#231c16}
+#comp[aria-pressed=true]{background:#231c16;color:#ffb347}
+#svg{touch-action:none;cursor:default}
+.knob{width:126px;display:flex;flex-direction:column;align-items:center}
+.dial{position:relative;width:126px;height:118px}
+.tick{position:absolute;width:20px;text-align:center;font-size:10px;line-height:12px}
+.cap{position:absolute;left:25px;top:23px;width:76px;height:76px;min-width:0;padding:0;border:0;border-radius:50%;cursor:ns-resize;touch-action:none;background:repeating-conic-gradient(#2b2623 0 6deg,#0d0b0a 6deg 12deg);box-shadow:0 8px 12px rgba(0,0,0,.45)}
+.cap i{position:absolute;display:block}
+.editor{position:absolute;z-index:20;width:86px;height:28px;font:600 14px inherit;text-align:center;border:2px solid #ffab45;border-radius:4px;background:#fff8ea;color:#231c16}
+svg path{stroke-linejoin:round;stroke-linecap:round}
+#presetBar{position:relative;gap:4px}
+#presetBar button{height:34px}
+#pName{width:230px;font-size:14px;letter-spacing:1px;background:#231c16;color:#f4ecd8;text-align:left;padding:0 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pPrev,#pNext{min-width:34px;padding:0}
+#plist{position:absolute;left:0;top:40px;z-index:30;display:none;width:330px;max-height:640px;overflow:auto;padding:6px;background:#221b16;border:1px solid #8a7458;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6);color:#f4ecd8}
+#plist .cat{font-size:11px;letter-spacing:3px;color:#ffab45;padding:8px 8px 3px}
+#plist .it{display:flex;align-items:center;gap:4px}
+#plist .it button.pick{flex:1;height:30px;text-align:left;border:0;color:#f4ecd8;font-size:14px;font-weight:500;letter-spacing:1px}
+#plist .it button.pick:hover{background:#4a3c30}
+#plist .it button.pick[aria-pressed=true]{background:#ffab45;color:#231c16}
+#plist .it button.del{height:26px;min-width:26px;border:1px solid #54463a;color:#c9b498;font-size:11px;padding:0 6px}
+#prompt{position:absolute;left:0;top:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(10,8,6,.7)}
+#prompt .card{width:420px;padding:22px;background:#221b16;border:1px solid #8a7458;border-radius:10px;color:#f4ecd8;display:flex;flex-direction:column;gap:14px;font-size:14px;letter-spacing:1px}
+#prompt input{height:38px;font:600 18px inherit;padding:0 10px;border:2px solid #ffab45;border-radius:4px;background:#fff8ea;color:#231c16}
+#prompt button{color:#f4ecd8;border-color:#8a7458}
+#noSc{position:absolute;left:0;top:0;right:0;height:322px;pointer-events:none;display:none;align-items:center;justify-content:center;background:rgba(10,8,6,.62);color:#f4ecd8;font-size:18px;letter-spacing:2px;text-align:center;line-height:1.8;z-index:5}
+#logo svg{display:block;height:62px;width:auto}#maker svg{display:block;height:40px;width:auto}
+</style></head><body>
+<div id="root"><div id="panel">
+
+<div class="row between">
+  <div id="logo" title="OKE FIT by DAIV Soundworks"><!--LOGO_HEADER--></div>
+  <div class="row" id="presetBar">
+    <button id="pPrev" title="前のプリセット">◀</button><button id="pName" title="プリセット一覧"></button><button id="pNext" title="次のプリセット">▶</button>
+    <button id="pSave" title="今の設定を名前を付けて保存">保存</button><button id="pUndo" title="プリセット切替の前に戻す">戻す</button>
+    <div id="plist"></div>
+  </div>
+  <div class="row" style="gap:12px"><span style="font-size:12px;letter-spacing:2px">POWER</span><button id="power" aria-label="Power"></button></div>
+</div>
+
+<div class="row between" style="font-size:13px">
+  <span id="sc" style="letter-spacing:1px"></span>
+  <span class="row" style="gap:16px"><b style="color:#d6336c">■ VOCAL</b><b style="color:#2f78c4">■ INST</b><b style="color:#8a5a00">― 処理後</b><b style="color:#b0621a">■ ぶつかり・実際のカット</b></span>
+</div>
+
+<div class="box" id="stage" style="width:1032px;height:520px">
+  <svg id="svg" width="1032" height="520" shape-rendering="geometricPrecision" style="display:block"></svg>
+  <div id="noSc">ボーカルをこのトラックの「サイドチェイン」に入れてください<br><span style="font-size:13px;opacity:.8">(Cubase: ボーカルのセンドの送り先をこのプラグインのサイドチェインにして、プラグインのサイドチェインを有効にする)</span></div>
+</div>
+
+<div class="row between" style="padding:0 6px;align-items:flex-start">
+  <div style="display:flex;gap:6px;flex-wrap:nowrap" id="knobs"></div>
+  <div style="display:flex;flex-direction:column;gap:10px;width:100px;margin-top:20px">
+    <button id="delta" title="オケから下げた分だけを聴く(グラフの点を右クリックでその帯域だけ)" style="height:44px;border-radius:22px">Δ 試聴</button>
+    <button id="comp" title="削った分の音量を少しだけ補う" style="height:36px;border-radius:18px">音量補正</button>
+  </div>
+</div>
+
+<div class="row between" style="border-top:2px solid #231c16;padding-top:6px"><div class="row" style="gap:12px"><div id="maker"><!--LOGO_MAKER--></div><span style="font-size:11px;letter-spacing:2px;opacity:.7">OKE FIT VOCAL POCKET EQ　v1.1.0</span></div><span style="font-size:11px;letter-spacing:2px;opacity:.6">© DAIV Soundworks</span></div>
+
+</div></div>
+<div id="prompt"><div class="card"><div>プリセット名を入力</div><input id="pn" type="text" maxlength="32" autocomplete="off" spellcheck="false"><div class="row" style="justify-content:flex-end"><button id="pCancel">キャンセル</button><button id="pOk" style="background:#ffab45;color:#231c16;border-color:#ffab45">保存</button></div></div></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const host = window.__JUCE__ && window.__JUCE__.backend;
+const send = (name, data) => { if (host) host.emitEvent(name, data); };
+const W = 1032, NB = 256, NG = W/2+1;
+const C = [140,200,280,400,560,800,1100,1600,2300,3200,4500,6300,9000,12500];
+const ZN = [['こもり','MUD'],['声の芯','BODY'],['抜け','PRESENCE'],['歯擦音','SIBILANCE'],['空気','AIR']], ZB = [400,1500,4500,9000];
+const DEFCAP = [2,4,6,8,9,10,10,10,10,9,7,5,3,2], H = 520, S0 = 334, PXDB = 14.5;
+const P = {pocket:6,depth:6,focus:4,natural:6,center:5,mix:10,output:8,comp:1,power:1};
+DEFCAP.forEach((v,i) => P['c'+i] = v);
+const DEFAULTS = Object.assign({}, P);
+let sr = 48000, sidechain = false, delta = false, deltaBand = -1, editing = null, promptOpen = false;
+let vocS = null, instS = null, outS = null, cutT = new Array(14).fill(0), hitT = new Array(14).fill(0), vocLevel = -100;
+const held = new Set(), touched = {};
+let batching = false;
+function set(id,v){P[id]=v;touched[id]=performance.now();send('param',{id,op:'set',v});if(!batching)draw();}
+function begin(...ids){ids.forEach(id=>{held.add(id);send('param',{id,op:'begin'});});}
+function end(){held.forEach(id=>send('param',{id,op:'end'}));held.clear();}
+function monitor(){send('monitor',{delta,band:deltaBand});draw();}
+const xOf = f => W*Math.log(f/20)/Math.log(1000);
+const hz = f => f>=1000 ? (f/1000).toFixed(f>=10000?1:2)+' kHz' : Math.round(f)+' Hz';
+function el(tag,parent,props={}){const e=document.createElement(tag);Object.assign(e,props);parent.appendChild(e);return e;}
+function parseNum(text){const t=text.trim().toLowerCase().replace(',','.');const v=parseFloat(t);return Number.isFinite(v)?v:null;}
+function edit(anchor,value,apply){if(editing)editing.remove();const r=anchor.getBoundingClientRect();
+  const i=el('input',document.body,{className:'editor',type:'text',value:String(value),autocomplete:'off',spellcheck:false});editing=i;
+  i.style.left=clamp(r.left+r.width/2-45,0,innerWidth-92)+'px';i.style.top=clamp(r.top+r.height/2-16,0,innerHeight-34)+'px';
+  const close=ok=>{if(editing!==i)return;editing=null;const v=parseNum(i.value);i.remove();if(ok&&v!==null)apply(v);send('releaseFocus',{});};
+  i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')close(true);if(e.key==='Escape')close(false);});
+  i.addEventListener('blur',()=>close(true));setTimeout(()=>{i.focus();i.select();},30);}
+function drag(e,onStart,onMove){let on=false,x=0,y=0;
+  e.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;if(onStart(ev)===false)return;on=true;x=ev.clientX;y=ev.clientY;e.setPointerCapture(ev.pointerId);});
+  e.addEventListener('pointermove',ev=>{if(!on)return;const fine=ev.shiftKey?.12:1,dx=(ev.clientX-x)*fine,dy=(ev.clientY-y)*fine;x=ev.clientX;y=ev.clientY;if(dx||dy)onMove(dx,dy);});
+  for(const n of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,()=>{if(on){on=false;end();}});}
+
+// ---- graph skeleton (static parts)
+const SY=(v)=>clamp(300-(v+90)*3.11,22,300), CY=(db)=>S0-db*PXDB;
+const NS='http://www.w3.org/2000/svg';
+const svg=$('svg');
+function sv(tag,props,parent=svg){const e=document.createElementNS(NS,tag);for(const k in props)e.setAttribute(k,props[k]);parent.appendChild(e);return e;}
+(function(){
+  sv('rect',{x:0,y:0,width:W,height:H,fill:'#0e0b09'});
+  // zone header
+  const edges=[0,...ZB.map(f=>xOf(f)),W];
+  ZN.forEach((z,i)=>{sv('rect',{x:edges[i],y:0,width:edges[i+1]-edges[i],height:18,fill:i%2?'#1a1511':'#141010'});
+    const t=sv('text',{x:(edges[i]+edges[i+1])/2,y:13,'text-anchor':'middle','font-size':11,fill:'#a8c9bd','font-family':'inherit'});t.textContent=z[0]+'  '+z[1];});
+  let minor='',major='';
+  [30,40,60,80,150,300,400,600,800,1500,3000,4000,6000,8000,15000].forEach(f=>minor+=`M${xOf(f).toFixed(1)} 20V418`);
+  [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(f=>major+=`M${xOf(f).toFixed(1)} 20V418`);
+  sv('path',{d:minor,stroke:'#1c1713','stroke-width':1,fill:'none'});sv('path',{d:major,stroke:'#2f2720','stroke-width':1,fill:'none'});
+  let h='';for(const v of [-80,-60,-40,-20])h+=`M0 ${SY(v)}H${W}`;sv('path',{d:h,stroke:'#1c1713','stroke-width':1,fill:'none'});
+  [[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k'],[2000,'2k'],[5000,'5k'],[10000,'10k'],[20000,'20k']].forEach(([f,t])=>{const e=sv('text',{x:clamp(xOf(f),10,W-12),y:314,'text-anchor':'middle','font-size':10,fill:'#d6c2a4','font-family':'inherit'});e.textContent=t;});
+  // hit columns
+  const b=[C[0]/Math.sqrt(C[1]/C[0]),...C.slice(1).map((f,i)=>Math.sqrt(f*C[i])),C[13]*Math.sqrt(C[13]/C[12])];
+  window.cols=C.map((f,i)=>sv('rect',{x:xOf(b[i]),y:20,width:xOf(b[i+1])-xOf(b[i]),height:H-22,fill:'#ffab45',opacity:0}));
+  // edit strip: allowed cut per band (dots) and the cut that actually happens
+  sv('rect',{x:0,y:322,width:W,height:H-322,fill:'#120e0b'});
+  let g='';for(const d of [0,-3,-6,-9,-12])g+=`M0 ${CY(d)}H${W}`;sv('path',{d:g,stroke:'#2f2720','stroke-width':1,fill:'none'});
+  let cv='';C.forEach(f=>cv+=`M${xOf(f).toFixed(1)} 324V${H-4}`);sv('path',{d:cv,stroke:'#221b16','stroke-width':1,fill:'none'});
+  [0,-3,-6,-9,-12].forEach(d=>{const e=sv('text',{x:4,y:CY(d)-3,'font-size':10,fill:'#d6c2a4','font-family':'inherit'});e.textContent=d+' dB';});
+  const e=sv('text',{x:52,y:352,'font-size':10.5,fill:'#ffab45','font-family':'inherit',style:'letter-spacing:1px'});e.textContent='●ドラッグ:下げてよい量　右クリック:その帯域だけΔ　ダブルクリック:初期値';
+  window.gVoc=sv('path',{fill:'rgba(255,95,156,.30)',stroke:'#ff5f9c','stroke-width':1.5});
+  window.gInst=sv('path',{fill:'rgba(80,160,255,.20)',stroke:'#6fb8ff','stroke-width':1.5});
+  window.gOut=sv('path',{fill:'none',stroke:'#ffab45','stroke-width':1.8});
+  window.gCut=sv('path',{fill:'rgba(255,171,69,.30)',stroke:'#ffab45','stroke-width':2});
+  window.gDepth=sv('path',{fill:'none',stroke:'#8a7458','stroke-width':1,'stroke-dasharray':'5 4'});
+  window.depthTxt=sv('text',{x:W-8,y:0,'text-anchor':'end','font-size':10,fill:'#d6c2a4','font-family':'inherit'});
+  window.gCap=sv('path',{fill:'none',stroke:'#ffe3b0','stroke-width':1.6,'stroke-dasharray':'2 3',opacity:.9});
+  window.dots=C.map(()=>sv('circle',{r:8,fill:'#2a1a0c',stroke:'#ffb347','stroke-width':2.5}));
+  window.nowTxt=sv('text',{x:W-14,y:H-14,'text-anchor':'end','font-size':34,fill:'#ffab45','font-family':'inherit',opacity:.8,style:'letter-spacing:1px'});
+  window.dtaTxt=sv('text',{x:56,y:H-14,'font-size':18,fill:'#6fb8ff','font-family':'inherit',style:'letter-spacing:1px'});
+  window.tipBg=sv('rect',{rx:4,height:22,fill:'#231c16',stroke:'#ffb347','stroke-width':1,visibility:'hidden'});
+  window.tipTxt=sv('text',{'font-size':12,fill:'#f4ecd8','font-family':'inherit',visibility:'hidden','text-anchor':'middle'});
+})();
+// precomputed trig grid for the cut curve
+const G={c1:new Float64Array(NG),s1:new Float64Array(NG),c2:new Float64Array(NG),s2:new Float64Array(NG)};let gridSr=0;
+function buildGrid(){gridSr=sr;for(let i=0;i<NG;i++){const f=20*Math.pow(1000,(i*2)/W),w=2*Math.PI*Math.min(f,sr*.499)/sr;G.c1[i]=Math.cos(w);G.s1[i]=Math.sin(w);G.c2[i]=Math.cos(2*w);G.s2[i]=Math.sin(2*w);}}
+buildGrid();
+function peak(f,q,g){const w=2*Math.PI*clamp(f,10,sr*.47)/sr,c=Math.cos(w),al=Math.sin(w)/(2*Math.max(.1,q)),A=Math.pow(10,g/40);return[1+al*A,-2*c,1-al*A,1+al/A,-2*c,1-al/A];}
+const cutGrid=new Float64Array(NG);
+function cutCurve(cuts){cutGrid.fill(0);const q=Math.max(.45,.9*Math.pow(4.5,P.focus/10)*(1-.4*P.natural/10));
+  for(let k=0;k<C.length;k++){if(cuts[k]>-.02)continue;const co=peak(C[k],q,cuts[k]);
+    for(let i=0;i<NG;i++){const nr=co[0]+co[1]*G.c1[i]+co[2]*G.c2[i],ni=co[1]*G.s1[i]+co[2]*G.s2[i],dr=co[3]+co[4]*G.c1[i]+co[5]*G.c2[i],di=co[4]*G.s1[i]+co[5]*G.s2[i];
+      cutGrid[i]+=10*Math.log10(Math.max((nr*nr+ni*ni)/(dr*dr+di*di),1e-7));}}
+  return cutGrid;}
+function smooth(p,area,base){if(p.length<2)return '';const f=n=>n.toFixed(1);let d=area?`M${f(p[0][0])} ${base}L${f(p[0][0])} ${f(p[0][1])}`:`M${f(p[0][0])} ${f(p[0][1])}`;
+  for(let i=1;i<p.length-1;i++)d+=`Q${f(p[i][0])} ${f(p[i][1])} ${f((p[i][0]+p[i+1][0])/2)} ${f((p[i][1]+p[i+1][1])/2)}`;
+  const l=p[p.length-1];d+=`L${f(l[0])} ${f(l[1])}`;return area?d+`L${f(l[0])} ${base}Z`:d;}
+const specPath=(a,area)=>{let pk=-200;for(let i=0;i<NB;i++)if(a[i]>pk)pk=a[i];if(pk<=-85)return '';const p=[];for(let i=0;i<NB;i++)p.push([(i+.5)/NB*W,SY(a[i])]);return smooth(p,area,300);};
+
+// ---- knobs
+const KDEF=[
+ ['pocket','POCKET',10,v=>v.toFixed(1),v=>v,null,'反応のしやすさ'],
+ ['depth','DEPTH',12,v=>v.toFixed(1)+' dB',v=>v,[0,2,4,6,8,10,12],'最大の深さ'],
+ ['focus','FOCUS',10,v=>v.toFixed(1),v=>v,null,'削る幅'],
+ ['natural','NATURAL',10,v=>v.toFixed(1),v=>v,null,'自然さ(保持・なめらか)'],
+ ['center','CENTER',10,v=>Math.round(v*10)+'%',v=>v/10,null,'中央だけ削る'],
+ ['mix','MIX',10,v=>Math.round(v*10)+'%',v=>v/10,null,null],
+ ['output','OUTPUT',10,v=>((v-8)*3>=0?'+':'')+((v-8)*3).toFixed(1)+' dB',v=>v/3+8,null,null]];
+function makeKnob(parent,id,name,max,fmt,parse,ticks,sub){
+  const w=el('div',parent,{className:'knob'}),d=el('div',w,{className:'dial'});
+  for(const t of (ticks||[0,1,2,3,4,5,6,7,8,9,10])){const r=(-135+t/max*270)*Math.PI/180,s=el('span',d,{className:'tick',textContent:ticks?t:t*max/10});s.style.left=(53+Math.sin(r)*51)+'px';s.style.top=(55-Math.cos(r)*51)+'px';}
+  const c=el('button',d,{className:'cap',title:'ドラッグ(Shiftで微調整) / ダブルクリックで数値入力 / Ctrl+クリックで初期値'});c.setAttribute('aria-label',name);
+  c.innerHTML='<i style="left:9px;top:9px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a433e,#161210 70%)"></i><i class="rot" style="left:0;top:0;width:76px;height:76px"><i style="left:36px;top:3px;width:4px;height:24px;border-radius:2px;background:#f4ecd8"></i><i style="left:22px;top:22px;width:32px;height:32px;border-radius:50%;background:conic-gradient(#eee,#888,#ddd,#777,#eee,#888,#ddd,#777,#eee)"></i></i>';
+  el('div',w,{textContent:name}).style.cssText='font-size:16px;font-weight:600;letter-spacing:3px';
+  if(sub)el('div',w,{textContent:sub}).style.cssText='font-size:10px;letter-spacing:1px;opacity:.75;white-space:nowrap';
+  const val=el('div',w);val.style.cssText='font-size:12px;cursor:text;padding:0 10px';
+  const shownRaw=v=>id==='center'||id==='mix'?+(v*10).toFixed(0):id==='output'?+((v-8)*3).toFixed(1):+v.toFixed(2);
+  const type=()=>edit(c,shownRaw(P[id]),v=>set(id,clamp(parse(v),0,max)));
+  drag(c,ev=>{if(ev.ctrlKey||ev.altKey){set(id,DEFAULTS[id]);return false;}begin(id);},(dx,dy)=>set(id,clamp(P[id]-dy/15*max/10,0,max)));
+  c.addEventListener('dblclick',type);val.addEventListener('dblclick',type);
+  c.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY)set(id,clamp(P[id]+(e.deltaY<0?1:-1)*(e.shiftKey?.1:.5)*max/10,0,max));},{passive:false});
+  return {id,max,fmt,rot:c.querySelector('.rot'),val};}
+const KNOBS=KDEF.map(k=>makeKnob($('knobs'),k[0],k[1],k[2],k[3],k[4],k[5],k[6]));
+
+/*PRESETBLOCK*/
+
+// ---- edit strip: one dot per band
+const dotX=i=>xOf(C[i]), capDb=i=>-P.depth*P['c'+i]/10, dotY=i=>CY(capDb(i));
+const locate=ev=>{const r=svg.getBoundingClientRect();return [(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height];};
+const nearestX=x=>{let b=0,d=1e9;for(let i=0;i<C.length;i++){const e=Math.abs(x-dotX(i));if(e<d){d=e;b=i;}}return b;};
+const nearestDot=(x,y)=>{let b=-1,d=1e9;for(let i=0;i<C.length;i++){const e=Math.hypot(x-dotX(i),y-dotY(i));if(e<d){d=e;b=i;}}return [b,d];};
+const capFromY=y=>clamp((y-S0)/PXDB/Math.max(P.depth,.5)*10,0,10);
+let dragMode='',dragBand=-1,dragOff=0,hoverBand=-1;
+svg.addEventListener('pointerdown',ev=>{const [x,y]=locate(ev);if(y<322)return;
+  if(ev.button===2){const i=nearestX(x);if(delta&&deltaBand===i){delta=false;deltaBand=-1;}else if(sidechain){delta=true;deltaBand=i;}monitor();return;}
+  if(ev.button!==0)return;ev.preventDefault();
+  const [b,d]=nearestDot(x,y);
+  if(ev.ctrlKey||ev.altKey){if(b>=0&&d<22){begin('c'+b);set('c'+b,DEFCAP[b]);end();}return;}
+  if(d<=18){dragMode='grab';dragBand=b;dragOff=y-dotY(b);begin('c'+b);}
+  else{dragMode='paint';dragBand=nearestX(x);begin('c'+dragBand);set('c'+dragBand,capFromY(y));}
+  svg.setPointerCapture(ev.pointerId);hoverBand=dragBand;});
+svg.addEventListener('pointermove',ev=>{const [x,y]=locate(ev);
+  if(dragMode==='grab'){set('c'+dragBand,capFromY(y-dragOff));}
+  else if(dragMode==='paint'){const i=nearestX(x);if(i!==dragBand){dragBand=i;begin('c'+i);}hoverBand=i;set('c'+i,capFromY(y));}
+  else hoverBand=y>=322?nearestX(x):-1;});
+for(const n of ['pointerup','pointercancel'])svg.addEventListener(n,()=>{if(dragMode){dragMode='';dragBand=-1;end();}});
+svg.addEventListener('pointerleave',()=>{if(!dragMode)hoverBand=-1;});
+svg.addEventListener('dblclick',ev=>{const [x,y]=locate(ev);if(y<322)return;const [b,d]=nearestDot(x,y);if(b>=0&&d<22){begin('c'+b);set('c'+b,DEFCAP[b]);end();}});
+svg.addEventListener('wheel',ev=>{const [x,y]=locate(ev);if(y<322)return;ev.preventDefault();const i=nearestX(x);if(ev.deltaY)set('c'+i,clamp(P['c'+i]+(ev.deltaY<0?1:-1)*(ev.shiftKey?.1:.5),0,10));},{passive:false});
+
+// ---- live smoothing and drawing
+let lastT=0,textAt=0,cutS=new Array(14).fill(0),hitS=new Array(14).fill(0);
+const SM={voc:new Float64Array(NB).fill(-120),inst:new Float64Array(NB).fill(-120),out:new Float64Array(NB).fill(-120)};
+let spec={voc:null,inst:null,out:null};
+function follow(d,src,ka,kr){if(!src||src.length!==NB)return;for(let i=0;i<NB;i++){const v=src[i];d[i]+=(v-d[i])*(v>d[i]?ka:kr);}}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-lastT)/1000)||.016;lastT=t;if(sr!==gridSr)buildGrid();
+  const ka=1-Math.exp(-dt/.025),kr=1-Math.exp(-dt/.18);
+  follow(SM.voc,spec.voc,ka,kr);follow(SM.inst,spec.inst,ka,kr);follow(SM.out,spec.out,ka,kr);
+  const kc=1-Math.exp(-dt/.04),kh=1-Math.exp(-dt/.06);
+  for(let i=0;i<14;i++){cutS[i]+=(cutT[i]-cutS[i])*kc;hitS[i]+=(hitT[i]-hitS[i])*kh;window.cols[i].setAttribute('opacity',(P.power>.5&&sidechain?hitS[i]*.38:0).toFixed(3));}
+  const on=P.power>.5;
+  gVoc.setAttribute('d',on&&sidechain?specPath(SM.voc,true):'');gInst.setAttribute('d',on?specPath(SM.inst,true):'');gOut.setAttribute('d',on&&sidechain?specPath(SM.out,false):'');
+  {const pts=[];for(let i=0;i<14;i++){const x=dotX(i),y=dotY(i);pts.push([x,y]);const hv=hoverBand===i||dragBand===i,sol=delta&&deltaBand===i;
+    dots[i].setAttribute('cx',x.toFixed(1));dots[i].setAttribute('cy',y.toFixed(1));dots[i].setAttribute('r',hv?11:8);
+    dots[i].setAttribute('fill',sol?'#6fb8ff':`rgba(255,171,69,${(.18+.82*(on&&sidechain?hitS[i]:0)).toFixed(2)})`);dots[i].setAttribute('stroke',sol?'#cfe6ff':hv?'#fff':'#ffb347');}
+    gCap.setAttribute('d',smooth(pts,false,0));
+    gDepth.setAttribute('d',`M0 ${CY(-P.depth)}H${W}`);depthTxt.setAttribute('y',CY(-P.depth)-4);depthTxt.textContent='DEPTH '+P.depth.toFixed(1)+' dB';
+    if(hoverBand>=0){const i=hoverBand,t=hz(C[i])+'   上限 '+capDb(i).toFixed(1)+' dB   実際 '+(on&&sidechain?cutS[i]:0).toFixed(1)+' dB';tipTxt.textContent=t;const tx=clamp(dotX(i),110,W-110),ty=clamp(dotY(i)-20,346,H-10);
+      tipTxt.setAttribute('x',tx);tipTxt.setAttribute('y',ty);tipBg.setAttribute('x',tx-105);tipBg.setAttribute('y',ty-15);tipBg.setAttribute('width',210);tipTxt.setAttribute('visibility','visible');tipBg.setAttribute('visibility','visible');}
+    else{tipTxt.setAttribute('visibility','hidden');tipBg.setAttribute('visibility','hidden');}}
+  if(on&&sidechain){const cg=cutCurve(cutS);let d='';for(let i=0;i<NG;i++)d+=(i?'L':'M')+(i*2)+' '+clamp(CY(cg[i]),S0,H-4).toFixed(1);gCut.setAttribute('d',d+`L${W} ${CY(0)}L0 ${CY(0)}Z`);}else gCut.setAttribute('d','');
+  if(t-textAt>120){textAt=t;let mi=0,mv=0;for(let i=0;i<14;i++)if(cutS[i]<mv){mv=cutS[i];mi=i;}
+    nowTxt.textContent=on&&sidechain?(mv<-.2?`実際 ${mv.toFixed(1)} dB  @ ${hz(C[mi])}`:'実際 0.0 dB'):'';
+    dtaTxt.textContent=delta?(deltaBand>=0?`Δ 試聴中: ${hz(C[deltaBand])} の帯域だけ`:'Δ 試聴中: 削った分すべて'):'';}
+}
+function sidechainText(){$('sc').textContent=!sidechain?'サイドチェイン:無効':vocLevel>-60?'VOCAL 受信中':'サイドチェイン有効・ボーカルの音なし';}
+function draw(){
+  for(const k of KNOBS){const v=P[k.id];k.rot.style.transform=`rotate(${-135+v/k.max*270}deg)`;k.val.textContent=k.fmt(v);}
+  $('noSc').style.display=sidechain?'none':'flex';
+  if(!sidechain&&delta){delta=false;deltaBand=-1;send('monitor',{delta,band:deltaBand});}
+  $('delta').disabled=!sidechain;press($('delta'),delta&&deltaBand<0);press($('comp'),P.comp>.5);press($('power'),P.power>.5);
+  sidechainText();presetUI();
+}
+function onState(s){sr=s.sampleRate;spec={voc:s.vocSpectrum,inst:s.instSpectrum,out:s.outSpectrum};cutT=s.cut;hitT=s.hit;sidechain=s.sidechain;vocLevel=s.voc;delta=s.delta;deltaBand=s.deltaBand===undefined?-1:s.deltaBand;const now=performance.now();
+  for(const [k,v] of Object.entries(s.params))if(!held.has(k)&&!(now-touched[k]<200))P[k]=v;
+  if(!metaInit){metaInit=true;curName=s.presetName||'';}else if(now-metaAt>800&&(s.presetName||'')!==curName)curName=s.presetName||'';
+  const key=JSON.stringify(P)+sr+sidechain+delta+deltaBand+curName+(vocLevel>-60);if(key!==lastKey){lastKey=key;draw();}}
+let lastKey='';
+$('power').onclick=()=>{begin('power');set('power',P.power>.5?0:1);end();};
+$('delta').onclick=()=>{delta=!(delta&&deltaBand<0);deltaBand=-1;monitor();};
+$('comp').onclick=()=>{begin('comp');set('comp',P.comp>.5?0:1);end();};
+function fit(){const k=Math.min(innerWidth/1200,innerHeight/980);const r=$('root');r.style.transform=`scale(${k})`;r.style.left=Math.max(0,(innerWidth-1200*k)/2)+'px';r.style.top=Math.max(0,(innerHeight-980*k)/2)+'px';}
+if(host){host.addEventListener('state',onState);host.addEventListener('userPresets',onUserPresets);send('presetsLoad',{});}
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(editing||(e.target&&e.target.tagName==='INPUT'))return;
+  if(e.code==='Space'){e.preventDefault();e.stopPropagation();if(!e.repeat)send('space',{});return;}
+  if(['F3','F5','F7'].includes(e.key)||((e.ctrlKey||e.metaKey)&&['f','g','p','r','u','e','k'].includes(e.key.toLowerCase())))e.preventDefault();},true);
+addEventListener('keyup',e=>{if(!editing&&!promptOpen&&e.code==='Space')e.preventDefault();},true);
+addEventListener('pointerup',()=>{setTimeout(()=>{if(!editing&&!promptOpen)send('releaseFocus',{});},0);},true);
+addEventListener('pointerdown',e=>{if($('plist').style.display==='block'&&!$('presetBar').contains(e.target))closeList();},true);
+addEventListener('resize',fit);fit();draw();requestAnimationFrame(frame);
+</script></body></html>
