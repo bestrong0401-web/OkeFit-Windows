@@ -9,6 +9,13 @@ jobs:
         run: nuget install Microsoft.Web.WebView2 -Version 1.0.1901.177 -OutputDirectory "${{ github.workspace }}/nuget" -Source https://api.nuget.org/v3/index.json
       - run: cmake -B build -A x64 "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=${{ github.workspace }}/nuget"
       - run: cmake --build build --config Release --parallel
+      - run: cmake -B build-demo -A x64 -DDEMO_BUILD=ON "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=${{ github.workspace }}/nuget"
+      - run: cmake --build build-demo --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OkeFit-Demo-Windows
+          path: build-demo/OkeFit_artefacts/Release/VST3
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: OkeFit-Windows
