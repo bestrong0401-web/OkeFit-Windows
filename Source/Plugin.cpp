@@ -2,6 +2,7 @@
 #include <juce_gui_extra/juce_gui_extra.h>
 #include <BinaryData.h>
 #include "OkeDsp.h"
+#include "Demo.h"
 #if JUCE_WINDOWS
  #ifndef NOMINMAX
   #define NOMINMAX
@@ -35,6 +36,9 @@ public:
         : AudioProcessor(BusesProperties().withInput("Input", juce::AudioChannelSet::stereo(), true).withOutput("Output", juce::AudioChannelSet::stereo(), true).withInput("Vocal Sidechain", juce::AudioChannelSet::stereo(), false)),
           params(*this, nullptr, "OKEFIT", makeLayout()) {
         for (auto* k : kKeys) raw.push_back(params.getRawParameterValue(k));
+       #if DAIV_DEMO
+        trial.init("OkeFit");
+       #endif
     }
     void prepareToPlay(double sr, int blockSize) override { engine.prepare(sr); scratch.setSize(1, juce::jmax(1, blockSize)); voc.setSize(2, juce::jmax(1, blockSize)); }
     void releaseResources() override {}
@@ -49,6 +53,10 @@ public:
         juce::ScopedNoDenormals noDenormals;
         const int n = buffer.getNumSamples(), ins = getChannelCountOfBus(true, 0), outs = getChannelCountOfBus(false, 0);
         if (n == 0 || outs == 0) return;
+#if DAIV_DEMO
+ trial.tick();
+ if (trial.expired.load()) { if (outs >= 2 && ins == 1) buffer.copyFrom(1, 0, buffer, 0, 0, n); return; } // demo over: audio passes through untouched
+#endif
         const auto s = settings();
         const float* vl = nullptr; const float* vr = nullptr;
         const auto* bus = getBus(true, 1);
@@ -80,7 +88,11 @@ public:
     }
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
+   #if DAIV_DEMO
+    const juce::String getName() const override { return "Oke Fit Demo"; }
+   #else
     const juce::String getName() const override { return "Oke Fit"; }
+   #endif
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0.0; }
@@ -97,6 +109,9 @@ public:
     ok::Engine engine;
     std::atomic<bool> sidechainOn { false }, delta { false };
     std::atomic<int> deltaBand { -1 };
+   #if DAIV_DEMO
+    demo::Trial trial;
+   #endif
 private:
     std::vector<std::atomic<float>*> raw;
     juce::AudioBuffer<float> scratch, voc;
@@ -141,13 +156,20 @@ private:
     Web::Options options() {
         return Web::Options {}
             .withBackend(Web::Options::Backend::webview2)
-            .withWinWebView2Options(Web::Options::WinWebView2 {}.withUserDataFolder(juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("OkeFitWebView")))
+            .withWinWebView2Options(Web::Options::WinWebView2 {}.withUserDataFolder(juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile(DAIV_DEMO ? "OkeFitDemoWebView" : "OkeFitWebView")))
             .withNativeIntegrationEnabled()
             .withResourceProvider([](const juce::String& url) -> std::optional<Web::Resource> {
                 if (url != "/" && url != "/index.html") return std::nullopt;
+               #if DAIV_DEMO
+                return Web::Resource { demo::page(BinaryData::index_html, BinaryData::index_htmlSize), "text/html" };
+               #else
                 const auto* d = reinterpret_cast<const std::byte*>(BinaryData::index_html);
                 return Web::Resource { std::vector<std::byte>(d, d + BinaryData::index_htmlSize), "text/html" };
+               #endif
             })
+           #if DAIV_DEMO
+            .withEventListener("openUrl", [](juce::var) { juce::URL(demo::kUrl).launchInDefaultBrowser(); })
+           #endif
             .withEventListener("param", [this](juce::var m) {
                 const auto id = m.getProperty("id", "").toString();
                 const auto op = m.getProperty("op", "set").toString();
@@ -195,6 +217,9 @@ private:
         for (int i = 0; i < ok::kBands; ++i) { cut.add(std::round((double) e.meterCut[i].load() * 100.0) / 100.0); hit.add(std::round((double) e.meterHit[i].load() * 100.0) / 100.0); }
         o->setProperty("cut", cut); o->setProperty("hit", hit);
         o->setProperty("voc", (double) e.meterVoc.load()); o->setProperty("inst", (double) e.meterInst.load());
+       #if DAIV_DEMO
+        { auto* dm = new juce::DynamicObject(); dm->setProperty("days", proc.trial.daysLeft.load()); dm->setProperty("expired", proc.trial.expired.load()); o->setProperty("demo", juce::var(dm)); }
+       #endif
         web.emitEventIfBrowserIsVisible("state", juce::var(o));
     }
     OkeProcessor& proc;
