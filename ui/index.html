@@ -19,7 +19,7 @@ button:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
 .knob{width:126px;display:flex;flex-direction:column;align-items:center}
 .dial{position:relative;width:126px;height:118px}
 .tick{position:absolute;width:20px;text-align:center;font-size:10px;line-height:12px}
-.cap{position:absolute;left:25px;top:23px;width:76px;height:76px;min-width:0;padding:0;border:0;border-radius:50%;cursor:ns-resize;touch-action:none;background:repeating-conic-gradient(#2b2623 0 6deg,#0d0b0a 6deg 12deg);box-shadow:0 8px 12px rgba(0,0,0,.45)}
+.cap{position:absolute;left:25px;top:23px;width:76px;height:76px;min-width:0;padding:0;border:0;border-radius:50%;cursor:ns-resize;touch-action:none;background:repeating-conic-gradient(#efeedd 0 5deg,#b9b8a4 5deg 10deg);box-shadow:0 8px 12px rgba(0,0,0,.45)}
 .cap i{position:absolute;display:block}
 .editor{position:absolute;z-index:20;width:86px;height:28px;font:600 14px inherit;text-align:center;border:2px solid #ffab45;border-radius:4px;background:#fff8ea;color:#231c16}
 svg path{stroke-linejoin:round;stroke-linecap:round}
@@ -40,11 +40,41 @@ svg path{stroke-linejoin:round;stroke-linecap:round}
 #prompt button{color:#f4ecd8;border-color:#8a7458}
 #noSc{position:absolute;left:0;top:0;right:0;height:322px;pointer-events:none;display:none;align-items:center;justify-content:center;background:rgba(10,8,6,.62);color:#f4ecd8;font-size:18px;letter-spacing:2px;text-align:center;line-height:1.8;z-index:5}
 #logo svg{display:block;height:62px;width:auto}#maker svg{display:block;height:40px;width:auto}
+
+body{font-family:"UD Digi Kyokasho NK-R","UD デジタル 教科書体 NK-R","Yu Kyokasho","Klee One","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif!important}
+#root{background:linear-gradient(90deg,#6b4423,#9a6a3a 14px,#7a4f2a 30px,#17110d 38px,#17110d 1162px,#7a4f2a 1170px,#9a6a3a 1186px,#6b4423)!important}
+#panel{color:#f1eedc!important;border-radius:4px!important;box-shadow:inset 0 0 0 5px #8b5a2b,inset 0 0 0 7px #5a3a1a,inset 0 0 70px rgba(0,0,0,.35)!important;padding:20px 40px!important;
+ background:radial-gradient(ellipse 60% 18% at 22% 8%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 50% 14% at 70% 60%,rgba(255,255,255,.05),transparent 70%),radial-gradient(ellipse 70% 12% at 40% 92%,rgba(255,255,255,.06),transparent 70%),linear-gradient(160deg,#2f5443,#27483a 55%,#244336)!important}
+button{border-color:#f1eedc!important;color:#f1eedc!important;border-radius:14px!important;border-width:2px!important}
+button[aria-pressed=true]{background:#f1eedc!important;color:#1f3a2e!important}
+#delta[aria-pressed=true]{background:#fff0a0!important;color:#1f3a2e!important}#comp[aria-pressed=true]{background:#f1eedc!important;color:#1f3a2e!important}
+#pName{background:rgba(0,0,0,.25)!important;color:#f1eedc!important;border-radius:6px!important}
+#power{border:4px solid #f1eedc!important;background:radial-gradient(circle at 35% 30%,#3d6b55,#17291f)!important}
+#power[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#fffbe0,#ffe27a 45%,#d9a300)!important;box-shadow:0 0 16px 3px rgba(255,236,140,.55)!important}
+.box{border:9px solid #8b5a2b!important;border-radius:3px!important;background:#1f3a2e!important;box-shadow:inset 0 0 0 2px #5a3a1a,0 4px 0 #5a3a1a,0 6px 10px rgba(0,0,0,.4)!important}
+.tick{color:#e6e2cc}
+.cap{box-shadow:0 5px 8px rgba(0,0,0,.4)!important}
+.ctitle{font-size:50px;font-weight:700;letter-spacing:9px;line-height:1;color:#f8f6ea;text-shadow:0 0 1px #fff,1px 1px 0 rgba(255,255,255,.35),-1px 0 0 rgba(255,255,255,.25);transform:rotate(-1.2deg);transform-origin:left}
+.csub{margin-top:6px;font-size:14px;letter-spacing:3px;color:#ffe9a8;transform:rotate(-.8deg);transform-origin:left;text-shadow:0 0 1px rgba(255,233,168,.7)}
+#logo svg,#maker svg{height:auto}
+#plist,#prompt .card{background:#1c3329!important;border-color:#f1eedc!important}
+#plist .it button.pick{color:#f1eedc!important;border-radius:4px!important}#plist .it button.pick[aria-pressed=true]{background:#fff0a0!important;color:#1f3a2e!important}
+#prompt input,.editor{background:#fbf8e8!important;color:#1f3a2e!important;border-color:#ffd58a!important}
+#svg{position:relative}
+.ctitle,.csub,.knob>div,.tick,#presetBar>*,.row>span,.knob .cap{will-change:auto}
+.ctitle{filter:url(#chT)!important;font-size:58px!important;letter-spacing:10px!important;color:#fbf9ee!important;text-shadow:2px 1px 0 rgba(255,255,255,.55),-1px -1px 0 rgba(255,255,255,.35),0 0 6px rgba(255,255,255,.25)!important}
+.csub{filter:url(#chS)!important;color:#ffe9a8!important}
+.uline{display:block;margin-top:2px;filter:url(#chS)}
+.knob>div,.tick,.row>span{filter:url(#chS)}
+.knob>div:last-child{filter:url(#chS)}
+button:not(.cap):not(.pick):not(.del){filter:url(#chS)}
+.cap{filter:url(#chK)!important;box-shadow:none!important;border-radius:50%!important}
+#grainS{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:normal}
 </style></head><body>
 <div id="root"><div id="panel">
 
 <div class="row between">
-  <div id="logo" title="OKE FIT by DAIV Soundworks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191 88" width="191" height="88"><path d="M25.6 27.1V32.6Q25.6 36 24.8 38.6Q24 41.2 22.4 43Q20.9 44.7 18.7 45.6Q16.5 46.4 13.9 46.4Q11.3 46.4 9.1 45.6Q6.9 44.7 5.4 43Q3.8 41.2 3 38.6Q2.1 36 2.1 32.6V27.1Q2.1 23.6 2.9 20.9Q3.8 18.2 5.3 16.5Q6.9 14.7 9.1 13.8Q11.2 12.8 13.9 12.8Q16.5 12.8 18.6 13.8Q20.8 14.7 22.4 16.5Q24 18.2 24.8 20.9Q25.6 23.6 25.6 27.1ZM19.1 32.6V27.1Q19.1 24.7 18.8 23.1Q18.4 21.4 17.7 20.4Q17.1 19.3 16.1 18.8Q15.1 18.3 13.9 18.3Q12.6 18.3 11.6 18.8Q10.6 19.3 10 20.4Q9.3 21.4 9 23.1Q8.7 24.7 8.7 27.1V32.6Q8.7 34.8 9 36.4Q9.3 38 10 39Q10.7 40 11.6 40.5Q12.6 41 13.9 41Q15.2 41 16.1 40.5Q17.1 40 17.8 39Q18.4 38 18.8 36.4Q19.1 34.8 19.1 32.6Z M44 13.3V46H37.4V13.3ZM60.2 13.3 49.6 29.5 43.1 37.6 41.9 31 46.1 24 52.2 13.3ZM52.6 46 45.5 31 50.3 26.7 60.4 46Z M88.6 40.6V46H74.4V40.6ZM76.4 13.3V46H69.9V13.3ZM86.7 26.5V31.8H74.4V26.5ZM88.6 13.3V18.8H74.4V13.3Z  M123.6 13.3V46H117V13.3ZM133.9 27.2V32.6H122V27.2ZM135.1 13.3V18.8H122V13.3Z M152.8 13.3V46H146.2V13.3Z M178.4 13.3V46H171.8V13.3ZM186.5 13.3V18.8H163.9V13.3Z" fill="#231c16"/><path d="M0 60H75.1L84.1 69H124.1L133.1 60H187.7" fill="none" stroke="#a83220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(28.62968749999999,0)"><path d="M3.6 80 5.4 72.8H7.4L4.7 82H3.4ZM2.1 72.8 3.9 80 4.2 82H2.8L0.1 72.8Z M19 76.7V78.2Q19 79.2 18.7 79.9Q18.5 80.7 18 81.1Q17.6 81.6 17 81.9Q16.4 82.1 15.6 82.1Q14.9 82.1 14.3 81.9Q13.7 81.6 13.2 81.1Q12.8 80.7 12.5 79.9Q12.3 79.2 12.3 78.2V76.7Q12.3 75.7 12.5 74.9Q12.8 74.2 13.2 73.6Q13.7 73.1 14.3 72.9Q14.9 72.6 15.6 72.6Q16.4 72.6 17 72.9Q17.6 73.1 18 73.6Q18.5 74.2 18.7 74.9Q19 75.7 19 76.7ZM17.1 78.2V76.7Q17.1 76 17 75.5Q16.9 75.1 16.7 74.8Q16.5 74.5 16.3 74.3Q16 74.2 15.6 74.2Q15.3 74.2 15 74.3Q14.7 74.5 14.5 74.8Q14.3 75.1 14.2 75.5Q14.2 76 14.2 76.7V78.2Q14.2 78.8 14.2 79.3Q14.3 79.7 14.5 80Q14.7 80.3 15 80.4Q15.3 80.6 15.6 80.6Q16 80.6 16.3 80.4Q16.5 80.3 16.7 80Q16.9 79.7 17 79.3Q17.1 78.8 17.1 78.2Z M28.9 78.9H30.8Q30.7 80 30.3 80.7Q30 81.4 29.3 81.8Q28.6 82.1 27.6 82.1Q26.8 82.1 26.2 81.9Q25.6 81.6 25.2 81.1Q24.8 80.6 24.6 79.9Q24.3 79.1 24.3 78.2V76.6Q24.3 75.6 24.6 74.9Q24.8 74.1 25.2 73.6Q25.6 73.1 26.2 72.9Q26.8 72.6 27.6 72.6Q28.6 72.6 29.3 73Q30 73.4 30.3 74.1Q30.7 74.8 30.8 75.9H28.9Q28.9 75.2 28.8 74.9Q28.6 74.5 28.4 74.3Q28.1 74.2 27.6 74.2Q27.2 74.2 27 74.3Q26.7 74.4 26.5 74.7Q26.3 75 26.3 75.5Q26.2 75.9 26.2 76.6V78.2Q26.2 78.8 26.3 79.3Q26.3 79.7 26.5 80Q26.6 80.3 26.9 80.5Q27.2 80.6 27.6 80.6Q28 80.6 28.3 80.5Q28.6 80.3 28.7 80Q28.9 79.6 28.9 78.9Z M39.5 74.4 37.5 82H35.5L38.4 72.8H39.6ZM41 82 39 74.4 38.8 72.8H40.1L43 82ZM41.1 78.6V80.1H36.9V78.6Z M53.2 80.5V82H49.4V80.5ZM49.9 72.8V82H48.1V72.8Z  M68.8 78.7H66.9V77.2H68.8Q69.2 77.2 69.5 77Q69.7 76.8 69.8 76.5Q70 76.2 70 75.8Q70 75.4 69.8 75.1Q69.7 74.7 69.5 74.5Q69.2 74.3 68.8 74.3H67.5V82H65.7V72.8H68.8Q69.8 72.8 70.4 73.2Q71.1 73.5 71.5 74.2Q71.8 74.9 71.8 75.8Q71.8 76.7 71.5 77.4Q71.1 78 70.4 78.4Q69.8 78.7 68.8 78.7Z M83.8 76.7V78.2Q83.8 79.2 83.5 79.9Q83.3 80.7 82.9 81.1Q82.4 81.6 81.8 81.9Q81.2 82.1 80.5 82.1Q79.7 82.1 79.1 81.9Q78.5 81.6 78.1 81.1Q77.6 80.7 77.4 79.9Q77.1 79.2 77.1 78.2V76.7Q77.1 75.7 77.4 74.9Q77.6 74.2 78 73.6Q78.5 73.1 79.1 72.9Q79.7 72.6 80.4 72.6Q81.2 72.6 81.8 72.9Q82.4 73.1 82.9 73.6Q83.3 74.2 83.5 74.9Q83.8 75.7 83.8 76.7ZM81.9 78.2V76.7Q81.9 76 81.8 75.5Q81.7 75.1 81.5 74.8Q81.4 74.5 81.1 74.3Q80.8 74.2 80.4 74.2Q80.1 74.2 79.8 74.3Q79.5 74.5 79.3 74.8Q79.2 75.1 79.1 75.5Q79 76 79 76.7V78.2Q79 78.8 79.1 79.3Q79.2 79.7 79.4 80Q79.5 80.3 79.8 80.4Q80.1 80.6 80.5 80.6Q80.8 80.6 81.1 80.4Q81.4 80.3 81.6 80Q81.7 79.7 81.8 79.3Q81.9 78.8 81.9 78.2Z M93.7 78.9H95.6Q95.5 80 95.2 80.7Q94.8 81.4 94.1 81.8Q93.4 82.1 92.4 82.1Q91.6 82.1 91 81.9Q90.4 81.6 90 81.1Q89.6 80.6 89.4 79.9Q89.2 79.1 89.2 78.2V76.6Q89.2 75.6 89.4 74.9Q89.6 74.1 90 73.6Q90.5 73.1 91.1 72.9Q91.7 72.6 92.4 72.6Q93.4 72.6 94.1 73Q94.8 73.4 95.2 74.1Q95.5 74.8 95.6 75.9H93.7Q93.7 75.2 93.6 74.9Q93.5 74.5 93.2 74.3Q92.9 74.2 92.4 74.2Q92 74.2 91.8 74.3Q91.5 74.4 91.3 74.7Q91.2 75 91.1 75.5Q91 75.9 91 76.6V78.2Q91 78.8 91.1 79.3Q91.1 79.7 91.3 80Q91.5 80.3 91.7 80.5Q92 80.6 92.4 80.6Q92.9 80.6 93.1 80.5Q93.4 80.3 93.6 80Q93.7 79.6 93.7 78.9Z M102.8 72.8V82H100.9V72.8ZM107.4 72.8 104.4 77.3 102.5 79.6 102.2 77.8 103.4 75.8 105.1 72.8ZM105.2 82 103.2 77.8 104.6 76.5 107.4 82Z M117.6 80.5V82H113.6V80.5ZM114.2 72.8V82H112.3V72.8ZM117.1 76.5V78H113.6V76.5ZM117.6 72.8V74.3H113.6V72.8Z M126.6 72.8V82H124.7V72.8ZM128.9 72.8V74.3H122.5V72.8Z  M146.7 80.5V82H142.6V80.5ZM143.2 72.8V82H141.4V72.8ZM146.1 76.5V78H142.6V76.5ZM146.6 72.8V74.3H142.6V72.8Z M156.2 80.6 158.5 82.6 157.3 83.7 155.1 81.7ZM158.4 76.7V78.1Q158.4 79.1 158.2 79.9Q157.9 80.6 157.5 81.1Q157.1 81.6 156.5 81.9Q155.8 82.1 155.1 82.1Q154.4 82.1 153.7 81.9Q153.1 81.6 152.7 81.1Q152.3 80.6 152 79.9Q151.8 79.1 151.8 78.1V76.7Q151.8 75.7 152 74.9Q152.2 74.2 152.7 73.6Q153.1 73.1 153.7 72.9Q154.3 72.6 155.1 72.6Q155.8 72.6 156.4 72.9Q157.1 73.1 157.5 73.6Q157.9 74.2 158.2 74.9Q158.4 75.7 158.4 76.7ZM156.6 78.1V76.7Q156.6 76 156.5 75.5Q156.4 75.1 156.2 74.8Q156 74.5 155.7 74.3Q155.4 74.2 155.1 74.2Q154.7 74.2 154.5 74.3Q154.2 74.5 154 74.8Q153.8 75.1 153.7 75.5Q153.6 76 153.6 76.7V78.1Q153.6 78.8 153.7 79.2Q153.8 79.7 154 80Q154.2 80.3 154.5 80.4Q154.7 80.6 155.1 80.6Q155.5 80.6 155.7 80.4Q156 80.3 156.2 80Q156.4 79.7 156.5 79.2Q156.6 78.8 156.6 78.1Z" fill="#231c16" opacity=".75"/></g></svg></div>
+  <div id="logo" title="OKE FIT by DAIV Soundworks"><div class="ctitle">OKE FIT</div><svg class="uline" viewBox="0 0 330 16" width="330" height="16"><path d="M4 9Q30 2 56 9T108 9T160 9T212 9T264 9T326 8" fill="none" stroke="#ffa3c6" stroke-width="4" stroke-linecap="round"/><path d="M10 13Q60 9 120 13T250 12" fill="none" stroke="#fff0a0" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg><div class="csub">本日の議題　ボーカルをオケになじませよう</div></div>
   <div class="row" id="presetBar">
     <button id="pPrev" title="前のプリセット">◀</button><button id="pName" title="プリセット一覧"></button><button id="pNext" title="次のプリセット">▶</button>
     <button id="pSave" title="今の設定を名前を付けて保存">保存</button><button id="pUndo" title="プリセット切替の前に戻す">戻す</button>
@@ -55,7 +85,7 @@ svg path{stroke-linejoin:round;stroke-linecap:round}
 
 <div class="row between" style="font-size:13px">
   <span id="sc" style="letter-spacing:1px"></span>
-  <span class="row" style="gap:16px"><b style="color:#d6336c">■ VOCAL</b><b style="color:#2f78c4">■ INST</b><b style="color:#8a5a00">― 処理後</b><b style="color:#b0621a">■ ぶつかり・実際のカット</b></span>
+  <span class="row" style="gap:16px"><b style="color:#ffa3c6">■ VOCAL</b><b style="color:#aadbff">■ INST</b><b style="color:#fff0a0">― 処理後</b><b style="color:#ffc978">■ ぶつかり・実際のカット</b></span>
 </div>
 
 <div class="box" id="stage" style="width:1032px;height:520px">
@@ -71,7 +101,7 @@ svg path{stroke-linejoin:round;stroke-linecap:round}
   </div>
 </div>
 
-<div class="row between" style="border-top:2px solid #231c16;padding-top:6px"><div class="row" style="gap:12px"><div id="maker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 105 62" width="105" height="62"><g transform="translate(10.976733398437503,0)"><path d="M7.3 30H3.5L3.6 26.4H7.3Q8.8 26.4 9.7 25.9Q10.6 25.3 10.9 24.1Q11.3 22.9 11.3 21V17.7Q11.3 16.2 11.1 15.2Q10.9 14.1 10.5 13.5Q10 12.8 9.2 12.5Q8.5 12.2 7.3 12.2H3.5V8.7H7.3Q9.2 8.7 10.7 9.3Q12.2 9.9 13.3 11Q14.4 12.2 15 13.9Q15.6 15.5 15.6 17.7V21Q15.6 23.2 15 24.8Q14.4 26.5 13.3 27.6Q12.2 28.8 10.7 29.4Q9.2 30 7.3 30ZM6 8.7V30H1.7V8.7Z M33.4 12.5 28.8 30H24.3L31 8.7H33.8ZM37 30 32.4 12.5 32 8.7H34.8L41.6 30ZM37.2 22.1V25.6H27.5V22.1Z M55 8.7V30H50.8V8.7Z M72.3 25.4 76.4 8.7H81L74.8 30H71.7ZM68.9 8.7 72.9 25.4 73.6 30H70.4L64.3 8.7Z" fill="#231c16"/></g><g transform="translate(0.0,0)"><path d="M3.8 48Q3.8 47.8 3.7 47.7Q3.7 47.5 3.6 47.4Q3.5 47.2 3.2 47.1Q3 47 2.7 46.8Q2.3 46.6 1.9 46.4Q1.5 46.2 1.2 46Q0.9 45.7 0.7 45.4Q0.5 45 0.5 44.5Q0.5 44 0.7 43.7Q0.8 43.3 1.2 43Q1.5 42.7 1.9 42.6Q2.3 42.4 2.9 42.4Q3.6 42.4 4.1 42.7Q4.6 43 4.9 43.5Q5.2 44.1 5.2 44.7H3.7Q3.7 44.4 3.6 44.2Q3.5 43.9 3.3 43.8Q3.1 43.7 2.8 43.7Q2.5 43.7 2.4 43.8Q2.2 43.9 2.1 44.1Q2 44.3 2 44.5Q2 44.7 2.1 44.9Q2.2 45 2.3 45.1Q2.5 45.2 2.7 45.3Q2.9 45.4 3.2 45.6Q3.7 45.8 4.1 46Q4.5 46.2 4.7 46.5Q5 46.8 5.1 47.2Q5.3 47.6 5.3 48Q5.3 48.5 5.1 48.9Q4.9 49.3 4.6 49.5Q4.3 49.8 3.9 50Q3.5 50.1 2.9 50.1Q2.4 50.1 1.9 50Q1.5 49.8 1.1 49.5Q0.8 49.2 0.6 48.7Q0.4 48.3 0.4 47.6H1.9Q1.9 48 1.9 48.2Q2 48.5 2.2 48.6Q2.3 48.7 2.5 48.8Q2.7 48.9 3 48.9Q3.3 48.9 3.4 48.8Q3.6 48.7 3.7 48.5Q3.8 48.3 3.8 48Z M16.1 45.7V46.9Q16.1 47.7 15.9 48.3Q15.7 48.9 15.4 49.3Q15 49.7 14.5 49.9Q14 50.1 13.4 50.1Q12.8 50.1 12.3 49.9Q11.8 49.7 11.5 49.3Q11.1 48.9 10.9 48.3Q10.7 47.7 10.7 46.9V45.7Q10.7 44.9 10.9 44.3Q11.1 43.7 11.5 43.3Q11.8 42.8 12.3 42.6Q12.8 42.4 13.4 42.4Q14 42.4 14.5 42.6Q15 42.8 15.4 43.3Q15.7 43.7 15.9 44.3Q16.1 44.9 16.1 45.7ZM14.6 46.9V45.7Q14.6 45.1 14.5 44.8Q14.5 44.4 14.3 44.2Q14.2 43.9 13.9 43.8Q13.7 43.7 13.4 43.7Q13.1 43.7 12.9 43.8Q12.7 43.9 12.5 44.2Q12.4 44.4 12.3 44.8Q12.2 45.1 12.2 45.7V46.9Q12.2 47.4 12.3 47.8Q12.4 48.2 12.5 48.4Q12.7 48.6 12.9 48.7Q13.1 48.9 13.4 48.9Q13.7 48.9 13.9 48.7Q14.2 48.6 14.3 48.4Q14.5 48.2 14.5 47.8Q14.6 47.4 14.6 46.9Z M25.2 42.5H26.7V47.7Q26.7 48.5 26.3 49.1Q26 49.6 25.5 49.9Q24.9 50.1 24.2 50.1Q23.5 50.1 22.9 49.9Q22.4 49.6 22.1 49.1Q21.8 48.5 21.8 47.7V42.5H23.2V47.7Q23.2 48.1 23.4 48.4Q23.5 48.7 23.7 48.8Q23.9 48.9 24.2 48.9Q24.5 48.9 24.7 48.8Q24.9 48.7 25 48.4Q25.2 48.1 25.2 47.7Z M37.6 42.5V50H36.2L33.8 45.3V50H32.4V42.5H33.8L36.2 47.3V42.5Z M45.4 50H44.1L44.1 48.8H45.4Q45.9 48.8 46.2 48.6Q46.5 48.4 46.7 48Q46.8 47.5 46.8 46.8V45.7Q46.8 45.2 46.7 44.8Q46.6 44.4 46.5 44.2Q46.3 44 46.1 43.9Q45.8 43.8 45.4 43.8H44V42.5H45.4Q46 42.5 46.6 42.7Q47.1 43 47.5 43.4Q47.9 43.8 48.1 44.4Q48.3 44.9 48.3 45.7V46.8Q48.3 47.6 48.1 48.2Q47.9 48.8 47.5 49.2Q47.1 49.6 46.6 49.8Q46 50 45.4 50ZM44.9 42.5V50H43.4V42.5Z M55.5 48.9 56.7 42.5H57.5L57.7 43.5L56.4 50H55.6ZM55.1 42.5 56 48.9 55.9 50H54.9L53.6 42.5ZM58.6 48.9 59.5 42.5H61L59.7 50H58.7ZM57.9 42.5 59.1 48.9 59 50H58.2L56.9 43.5L57.1 42.5Z M71.7 45.7V46.9Q71.7 47.7 71.5 48.3Q71.3 48.9 70.9 49.3Q70.6 49.7 70.1 49.9Q69.6 50.1 69 50.1Q68.4 50.1 67.9 49.9Q67.4 49.7 67.1 49.3Q66.7 48.9 66.5 48.3Q66.3 47.7 66.3 46.9V45.7Q66.3 44.9 66.5 44.3Q66.7 43.7 67 43.3Q67.4 42.8 67.9 42.6Q68.4 42.4 69 42.4Q69.6 42.4 70.1 42.6Q70.6 42.8 70.9 43.3Q71.3 43.7 71.5 44.3Q71.7 44.9 71.7 45.7ZM70.2 46.9V45.7Q70.2 45.1 70.1 44.8Q70 44.4 69.9 44.2Q69.7 43.9 69.5 43.8Q69.3 43.7 69 43.7Q68.7 43.7 68.5 43.8Q68.3 43.9 68.1 44.2Q67.9 44.4 67.9 44.8Q67.8 45.1 67.8 45.7V46.9Q67.8 47.4 67.9 47.8Q68 48.2 68.1 48.4Q68.3 48.6 68.5 48.7Q68.7 48.9 69 48.9Q69.3 48.9 69.5 48.7Q69.7 48.6 69.9 48.4Q70 48.2 70.1 47.8Q70.2 47.4 70.2 46.9Z M77.4 42.5H79.8Q80.5 42.5 81 42.8Q81.6 43 81.9 43.5Q82.1 44.1 82.1 44.8Q82.1 45.4 82 45.8Q81.8 46.3 81.5 46.5Q81.2 46.8 80.8 47L80.3 47.3H78.4L78.4 46H79.7Q80 46 80.2 45.9Q80.4 45.7 80.5 45.5Q80.6 45.2 80.6 44.9Q80.6 44.6 80.6 44.3Q80.5 44.1 80.3 43.9Q80.1 43.8 79.8 43.8H78.9V50H77.4ZM80.8 50 79.4 46.7 81 46.7 82.4 49.9V50Z M89.3 42.5V50H87.8V42.5ZM93 42.5 90.6 46.2 89.1 48.1 88.8 46.6 89.8 45 91.2 42.5ZM91.3 50 89.6 46.6 90.7 45.6 93 50Z M101.3 48Q101.3 47.8 101.3 47.7Q101.3 47.5 101.2 47.4Q101 47.2 100.8 47.1Q100.6 47 100.3 46.8Q99.8 46.6 99.5 46.4Q99.1 46.2 98.8 46Q98.4 45.7 98.3 45.4Q98.1 45 98.1 44.5Q98.1 44 98.2 43.7Q98.4 43.3 98.7 43Q99.1 42.7 99.5 42.6Q99.9 42.4 100.4 42.4Q101.2 42.4 101.7 42.7Q102.2 43 102.5 43.5Q102.8 44.1 102.8 44.7H101.3Q101.3 44.4 101.2 44.2Q101.1 43.9 100.9 43.8Q100.7 43.7 100.4 43.7Q100.1 43.7 99.9 43.8Q99.7 43.9 99.7 44.1Q99.6 44.3 99.6 44.5Q99.6 44.7 99.7 44.9Q99.8 45 99.9 45.1Q100.1 45.2 100.3 45.3Q100.5 45.4 100.8 45.6Q101.3 45.8 101.7 46Q102.1 46.2 102.3 46.5Q102.6 46.8 102.7 47.2Q102.8 47.6 102.8 48Q102.8 48.5 102.7 48.9Q102.5 49.3 102.2 49.5Q101.9 49.8 101.5 50Q101 50.1 100.5 50.1Q100 50.1 99.5 50Q99.1 49.8 98.7 49.5Q98.4 49.2 98.2 48.7Q98 48.3 98 47.6H99.5Q99.5 48 99.5 48.2Q99.6 48.5 99.7 48.6Q99.9 48.7 100.1 48.8Q100.3 48.9 100.5 48.9Q100.8 48.9 101 48.8Q101.2 48.7 101.3 48.5Q101.3 48.3 101.3 48Z" fill="#a83220"/></g><path d="M0 55 L1.6 55.6 L2.9 57.1 L3.5 58.9 L3.6 60.4 L3.2 61 L2.9 60.4 L2.9 58.9 L3.6 57.1 L4.8 55.6 L6.5 55 L8.1 55.6 L9.3 57.1 L10 58.9 L10 60.4 L9.7 61 L9.4 60.4 L9.4 58.9 L10 57.1 L11.3 55.6 L12.9 55 L14.5 55.6 L15.8 57.1 L16.4 58.9 L16.5 60.4 L16.1 61 L15.8 60.4 L15.9 58.9 L16.5 57.1 L17.7 55.6 L19.4 55 L21 55.6 L22.2 57.1 L22.9 58.9 L22.9 60.4 L22.6 61 L22.3 60.4 L22.3 58.9 L23 57.1 L24.2 55.6 L25.8 55 L27.4 55.6 L28.7 57.1 L29.3 58.9 L29.4 60.4 L29 61 L28.7 60.4 L28.8 58.9 L29.4 57.1 L30.6 55.6 L32.3 55 L33.9 55.6 L35.1 57.1 L35.8 58.9 L35.8 60.4 L35.5 61 L35.2 60.4 L35.2 58.9 L35.9 57.1 L37.1 55.6 L38.7 55 L40.3 55.6 L41.6 57.1 L42.2 58.9 L42.3 60.4 L41.9 61 L41.6 60.4 L41.7 58.9 L42.3 57.1 L43.6 55.6 L45.2 55 L46.8 55.6 L48 57.1 L48.7 58.9 L48.7 60.4 L48.4 61 L48.1 60.4 L48.1 58.9 L48.8 57.1 L50 55.6 L51.6 55 L53.2 55.6 L54.5 57.1 L55.1 58.9 L55.2 60.4 L54.8 61 L54.5 60.4 L54.6 58.9 L55.2 57.1 L56.5 55.6 L58.1 55 L59.7 55.6 L60.9 57.1 L61.6 58.9 L61.6 60.4 L61.3 61 L61 60.4 L61 58.9 L61.7 57.1 L62.9 55.6 L64.5 55 L66.1 55.6 L67.4 57.1 L68 58.9 L68.1 60.4 L67.8 61 L67.4 60.4 L67.5 58.9 L68.1 57.1 L69.4 55.6 L71 55 L72.6 55.6 L73.8 57.1 L74.5 58.9 L74.5 60.4 L74.2 61 L73.9 60.4 L73.9 58.9 L74.6 57.1 L75.8 55.6 L77.4 55 L79 55.6 L80.3 57.1 L80.9 58.9 L81 60.4 L80.7 61 L80.3 60.4 L80.4 58.9 L81 57.1 L82.3 55.6 L83.9 55 L85.5 55.6 L86.7 57.1 L87.4 58.9 L87.4 60.4 L87.1 61 L86.8 60.4 L86.8 58.9 L87.5 57.1 L88.7 55.6 L90.3 55 L92 55.6 L93.2 57.1 L93.8 58.9 L93.9 60.4 L93.6 61 L93.2 60.4 L93.3 58.9 L93.9 57.1 L95.2 55.6 L96.8 55 L98.4 55.6 L99.7 57.1 L100.3 58.9 L100.3 60.4 L100 61 L99.7 60.4 L99.7 58.9 L100.4 57.1 L101.6 55.6 L103.2 55 " fill="none" stroke="#231c16" stroke-width="1.4" stroke-linecap="round"/></svg></div><span style="font-size:11px;letter-spacing:2px;opacity:.7">OKE FIT VOCAL POCKET EQ　v1.1.0</span></div><span style="font-size:11px;letter-spacing:2px;opacity:.6">© DAIV Soundworks</span></div>
+<div class="row between" style="border-top:2px solid #231c16;padding-top:6px"><div class="row" style="gap:12px"><div id="maker"><svg viewBox="0 0 170 46" width="170" height="46"><g stroke="#f1eedc" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M4 30L50 24" stroke="#ff9fc4"/><path d="M4 38L56 30" stroke="#fff0a0"/><rect x="66" y="12" width="56" height="26" rx="4" fill="#8b5a2b" stroke="#5a3a1a"/><rect x="66" y="12" width="56" height="9" rx="3" fill="#2a2a2a" stroke="#111"/><path d="M132 28L164 20" stroke="#aadbff"/></g></svg></div><span style="font-size:11px;letter-spacing:2px;opacity:.7">OKE FIT　VOCAL POCKET EQ</span></div><span style="font-size:11px;letter-spacing:2px;opacity:.6">© DAIV Soundworks</span></div>
 
 </div></div>
 <div id="prompt"><div class="card"><div>プリセット名を入力</div><input id="pn" type="text" maxlength="32" autocomplete="off" spellcheck="false"><div class="row" style="justify-content:flex-end"><button id="pCancel">キャンセル</button><button id="pOk" style="background:#ffab45;color:#231c16;border-color:#ffab45">保存</button></div></div></div>
@@ -117,38 +147,38 @@ const NS='http://www.w3.org/2000/svg';
 const svg=$('svg');
 function sv(tag,props,parent=svg){const e=document.createElementNS(NS,tag);for(const k in props)e.setAttribute(k,props[k]);parent.appendChild(e);return e;}
 (function(){
-  sv('rect',{x:0,y:0,width:W,height:H,fill:'#0e0b09'});
+  sv('rect',{x:0,y:0,width:W,height:H,fill:'#1f3a2e'});
   // zone header
   const edges=[0,...ZB.map(f=>xOf(f)),W];
-  ZN.forEach((z,i)=>{sv('rect',{x:edges[i],y:0,width:edges[i+1]-edges[i],height:18,fill:i%2?'#1a1511':'#141010'});
-    const t=sv('text',{x:(edges[i]+edges[i+1])/2,y:13,'text-anchor':'middle','font-size':11,fill:'#a8c9bd','font-family':'inherit'});t.textContent=z[0]+'  '+z[1];});
+  ZN.forEach((z,i)=>{sv('rect',{x:edges[i],y:0,width:edges[i+1]-edges[i],height:18,fill:i%2?'#2a4a3a':'#244233'});
+    const t=sv('text',{x:(edges[i]+edges[i+1])/2,y:13,'text-anchor':'middle','font-size':11,fill:'#c8e6d4','font-family':'inherit'});t.textContent=z[0]+'  '+z[1];});
   let minor='',major='';
   [30,40,60,80,150,300,400,600,800,1500,3000,4000,6000,8000,15000].forEach(f=>minor+=`M${xOf(f).toFixed(1)} 20V418`);
   [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(f=>major+=`M${xOf(f).toFixed(1)} 20V418`);
-  sv('path',{d:minor,stroke:'#1c1713','stroke-width':1,fill:'none'});sv('path',{d:major,stroke:'#2f2720','stroke-width':1,fill:'none'});
-  let h='';for(const v of [-80,-60,-40,-20])h+=`M0 ${SY(v)}H${W}`;sv('path',{d:h,stroke:'#1c1713','stroke-width':1,fill:'none'});
-  [[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k'],[2000,'2k'],[5000,'5k'],[10000,'10k'],[20000,'20k']].forEach(([f,t])=>{const e=sv('text',{x:clamp(xOf(f),10,W-12),y:314,'text-anchor':'middle','font-size':10,fill:'#d6c2a4','font-family':'inherit'});e.textContent=t;});
+  sv('path',{d:minor,stroke:'rgba(240,238,225,.09)','stroke-width':1,fill:'none'});sv('path',{d:major,stroke:'rgba(240,238,225,.2)','stroke-width':1,fill:'none'});
+  let h='';for(const v of [-80,-60,-40,-20])h+=`M0 ${SY(v)}H${W}`;sv('path',{d:h,stroke:'rgba(240,238,225,.09)','stroke-width':1,fill:'none'});
+  [[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k'],[2000,'2k'],[5000,'5k'],[10000,'10k'],[20000,'20k']].forEach(([f,t])=>{const e=sv('text',{x:clamp(xOf(f),10,W-12),y:314,'text-anchor':'middle','font-size':10,fill:'#ece8d4','font-family':'inherit'});e.textContent=t;});
   // hit columns
   const b=[C[0]/Math.sqrt(C[1]/C[0]),...C.slice(1).map((f,i)=>Math.sqrt(f*C[i])),C[13]*Math.sqrt(C[13]/C[12])];
   window.cols=C.map((f,i)=>sv('rect',{x:xOf(b[i]),y:20,width:xOf(b[i+1])-xOf(b[i]),height:H-22,fill:'#ffab45',opacity:0}));
   // edit strip: allowed cut per band (dots) and the cut that actually happens
-  sv('rect',{x:0,y:322,width:W,height:H-322,fill:'#120e0b'});
-  let g='';for(const d of [0,-3,-6,-9,-12])g+=`M0 ${CY(d)}H${W}`;sv('path',{d:g,stroke:'#2f2720','stroke-width':1,fill:'none'});
-  let cv='';C.forEach(f=>cv+=`M${xOf(f).toFixed(1)} 324V${H-4}`);sv('path',{d:cv,stroke:'#221b16','stroke-width':1,fill:'none'});
-  [0,-3,-6,-9,-12].forEach(d=>{const e=sv('text',{x:4,y:CY(d)-3,'font-size':10,fill:'#d6c2a4','font-family':'inherit'});e.textContent=d+' dB';});
-  const e=sv('text',{x:52,y:352,'font-size':10.5,fill:'#ffab45','font-family':'inherit',style:'letter-spacing:1px'});e.textContent='●ドラッグ:下げてよい量　右クリック:その帯域だけΔ　ダブルクリック:初期値';
-  window.gVoc=sv('path',{fill:'rgba(255,95,156,.30)',stroke:'#ff5f9c','stroke-width':1.5});
-  window.gInst=sv('path',{fill:'rgba(80,160,255,.20)',stroke:'#6fb8ff','stroke-width':1.5});
-  window.gOut=sv('path',{fill:'none',stroke:'#ffab45','stroke-width':1.8});
-  window.gCut=sv('path',{fill:'rgba(255,171,69,.30)',stroke:'#ffab45','stroke-width':2});
-  window.gDepth=sv('path',{fill:'none',stroke:'#8a7458','stroke-width':1,'stroke-dasharray':'5 4'});
-  window.depthTxt=sv('text',{x:W-8,y:0,'text-anchor':'end','font-size':10,fill:'#d6c2a4','font-family':'inherit'});
-  window.gCap=sv('path',{fill:'none',stroke:'#ffe3b0','stroke-width':1.6,'stroke-dasharray':'2 3',opacity:.9});
-  window.dots=C.map(()=>sv('circle',{r:8,fill:'#2a1a0c',stroke:'#ffb347','stroke-width':2.5}));
-  window.nowTxt=sv('text',{x:W-14,y:H-14,'text-anchor':'end','font-size':34,fill:'#ffab45','font-family':'inherit',opacity:.8,style:'letter-spacing:1px'});
-  window.dtaTxt=sv('text',{x:56,y:H-14,'font-size':18,fill:'#6fb8ff','font-family':'inherit',style:'letter-spacing:1px'});
-  window.tipBg=sv('rect',{rx:4,height:22,fill:'#231c16',stroke:'#ffb347','stroke-width':1,visibility:'hidden'});
-  window.tipTxt=sv('text',{'font-size':12,fill:'#f4ecd8','font-family':'inherit',visibility:'hidden','text-anchor':'middle'});
+  sv('rect',{x:0,y:322,width:W,height:H-322,fill:'#1a3328'});
+  let g='';for(const d of [0,-3,-6,-9,-12])g+=`M0 ${CY(d)}H${W}`;sv('path',{d:g,stroke:'rgba(240,238,225,.2)','stroke-width':1,fill:'none'});
+  let cv='';C.forEach(f=>cv+=`M${xOf(f).toFixed(1)} 324V${H-4}`);sv('path',{d:cv,stroke:'rgba(240,238,225,.1)','stroke-width':1,fill:'none'});
+  [0,-3,-6,-9,-12].forEach(d=>{const e=sv('text',{x:4,y:CY(d)-3,'font-size':10,fill:'#ece8d4','font-family':'inherit'});e.textContent=d+' dB';});
+  const e=sv('text',{x:52,y:352,'font-size':10.5,fill:'#ffd58a','font-family':'inherit',style:'letter-spacing:1px'});e.textContent='●ドラッグ:下げてよい量　右クリック:その帯域だけΔ　ダブルクリック:初期値';
+  window.gVoc=sv('path',{fill:'rgba(255,150,190,.78)',stroke:'#ffa3c6','stroke-width':1.5});
+  window.gInst=sv('path',{fill:'rgba(150,205,255,.70)',stroke:'#aadbff','stroke-width':1.5});
+  window.gOut=sv('path',{fill:'none',stroke:'#fff0a0','stroke-width':3.4});
+  window.gCut=sv('path',{fill:'rgba(255,196,112,.80)',stroke:'#ffc978','stroke-width':2.4});
+  window.gDepth=sv('path',{fill:'none',stroke:'#d8d2b2','stroke-width':1.4,'stroke-dasharray':'6 5'});
+  window.depthTxt=sv('text',{x:W-8,y:0,'text-anchor':'end','font-size':10,fill:'#ece8d4','font-family':'inherit'});
+  window.gCap=sv('path',{fill:'none',stroke:'#ffffff','stroke-width':2,'stroke-dasharray':'2 3',opacity:.9});
+  window.dots=C.map(()=>sv('circle',{r:8,fill:'#1f3a2e',stroke:'#fff3c8','stroke-width':3}));
+  window.nowTxt=sv('text',{x:W-14,y:H-14,'text-anchor':'end','font-size':34,fill:'#ffd58a','font-family':'inherit',opacity:.9,style:'letter-spacing:1px'});
+  window.dtaTxt=sv('text',{x:56,y:H-14,'font-size':18,fill:'#aadbff','font-family':'inherit',style:'letter-spacing:1px'});
+  window.tipBg=sv('rect',{rx:4,height:22,fill:'#12261d',stroke:'#fff3c8','stroke-width':1.2,visibility:'hidden'});
+  window.tipTxt=sv('text',{'font-size':12,fill:'#f4f1e0','font-family':'inherit',visibility:'hidden','text-anchor':'middle'});
 })();
 // precomputed trig grid for the cut curve
 const G={c1:new Float64Array(NG),s1:new Float64Array(NG),c2:new Float64Array(NG),s2:new Float64Array(NG)};let gridSr=0;
@@ -179,7 +209,7 @@ function makeKnob(parent,id,name,max,fmt,parse,ticks,sub){
   const w=el('div',parent,{className:'knob'}),d=el('div',w,{className:'dial'});
   for(const t of (ticks||[0,1,2,3,4,5,6,7,8,9,10])){const r=(-135+t/max*270)*Math.PI/180,s=el('span',d,{className:'tick',textContent:ticks?t:t*max/10});s.style.left=(53+Math.sin(r)*51)+'px';s.style.top=(55-Math.cos(r)*51)+'px';}
   const c=el('button',d,{className:'cap',title:'ドラッグ(Shiftで微調整) / ダブルクリックで数値入力 / Ctrl+クリックで初期値'});c.setAttribute('aria-label',name);
-  c.innerHTML='<i style="left:9px;top:9px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a433e,#161210 70%)"></i><i class="rot" style="left:0;top:0;width:76px;height:76px"><i style="left:36px;top:3px;width:4px;height:24px;border-radius:2px;background:#f4ecd8"></i><i style="left:22px;top:22px;width:32px;height:32px;border-radius:50%;background:conic-gradient(#eee,#888,#ddd,#777,#eee,#888,#ddd,#777,#eee)"></i></i>';
+  c.innerHTML='<i style="left:9px;top:9px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4f7f66,#1b3328 70%)"></i><i class="rot" style="left:0;top:0;width:76px;height:76px"><i style="left:36px;top:3px;width:4px;height:24px;border-radius:2px;background:#f4ecd8"></i><i style="left:22px;top:22px;width:32px;height:32px;border-radius:50%;background:conic-gradient(#eee,#888,#ddd,#777,#eee,#888,#ddd,#777,#eee)"></i></i>';
   el('div',w,{textContent:name}).style.cssText='font-size:16px;font-weight:600;letter-spacing:3px';
   if(sub)el('div',w,{textContent:sub}).style.cssText='font-size:10px;letter-spacing:1px;opacity:.75;white-space:nowrap';
   const val=el('div',w);val.style.cssText='font-size:12px;cursor:text;padding:0 10px';
@@ -297,7 +327,7 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-lastT)/10
   gVoc.setAttribute('d',on&&sidechain?specPath(SM.voc,true):'');gInst.setAttribute('d',on?specPath(SM.inst,true):'');gOut.setAttribute('d',on&&sidechain?specPath(SM.out,false):'');
   {const pts=[];for(let i=0;i<14;i++){const x=dotX(i),y=dotY(i);pts.push([x,y]);const hv=hoverBand===i||dragBand===i,sol=delta&&deltaBand===i;
     dots[i].setAttribute('cx',x.toFixed(1));dots[i].setAttribute('cy',y.toFixed(1));dots[i].setAttribute('r',hv?11:8);
-    dots[i].setAttribute('fill',sol?'#6fb8ff':`rgba(255,171,69,${(.18+.82*(on&&sidechain?hitS[i]:0)).toFixed(2)})`);dots[i].setAttribute('stroke',sol?'#cfe6ff':hv?'#fff':'#ffb347');}
+    dots[i].setAttribute('fill',sol?'#aadbff':`rgba(255,226,150,${(.18+.82*(on&&sidechain?hitS[i]:0)).toFixed(2)})`);dots[i].setAttribute('stroke',sol?'#e6f4ff':hv?'#fff':'#fff3c8');}
     gCap.setAttribute('d',smooth(pts,false,0));
     gDepth.setAttribute('d',`M0 ${CY(-P.depth)}H${W}`);depthTxt.setAttribute('y',CY(-P.depth)-4);depthTxt.textContent='DEPTH '+P.depth.toFixed(1)+' dB';
     if(hoverBand>=0){const i=hoverBand,t=hz(C[i])+'   上限 '+capDb(i).toFixed(1)+' dB   実際 '+(on&&sidechain?cutS[i]:0).toFixed(1)+' dB';tipTxt.textContent=t;const tx=clamp(dotX(i),110,W-110),ty=clamp(dotY(i)-20,346,H-10);
@@ -335,4 +365,108 @@ addEventListener('keyup',e=>{if(!editing&&!promptOpen&&e.code==='Space')e.preven
 addEventListener('pointerup',()=>{setTimeout(()=>{if(!editing&&!promptOpen)send('releaseFocus',{});},0);},true);
 addEventListener('pointerdown',e=>{if($('plist').style.display==='block'&&!$('presetBar').contains(e.target))closeList();},true);
 addEventListener('resize',fit);fit();draw();requestAnimationFrame(frame);
-</script></body></html>
+</script>
+<script>
+// chalk grain: dots in board colour erode the lines, soft white eraser swipes dirty the board
+(()=>{const box=document.getElementById('stage');const c=document.createElement('canvas');c.id='grainS';c.width=1032;c.height=520;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';box.appendChild(c);
+ const g=c.getContext('2d');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=0;i<5;i++){const y=rnd()*520,x=rnd()*500;g.strokeStyle='rgba(255,255,255,'+(.012+rnd()*.016)+')';g.lineWidth=40+rnd()*60;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+300,y-40+rnd()*80,x+600+rnd()*300,y+rnd()*60-30);g.stroke()}
+ for(let i=0;i<7000;i++){const a=.2+rnd()*.3,r=.5+rnd()*1.1;g.fillStyle='rgba(31,58,46,'+a+')';g.beginPath();g.arc(rnd()*1032,rnd()*520,r,0,6.3);g.fill()}
+ for(let i=0;i<900;i++){g.fillStyle='rgba(255,255,240,'+(.05+rnd()*.1)+')';g.fillRect(rnd()*1032,rnd()*520,1,1)}})();
+// stand-alone preview: fake host state so the board moves
+(()=>{if(window.__JUCE__)return;let t=0;const NBn=256,f=i=>20*Math.pow(1000,(i+.5)/NBn);
+ const gau=(x,c,w)=>Math.exp(-Math.pow(Math.log(x/c)/w,2));
+ setInterval(()=>{t+=.04;const voc=[],inst=[],out=[];const vib=1+.06*Math.sin(t*5.5),f0=190+60*Math.sin(t*.7);
+  const hits=new Array(14).fill(0),vb=new Array(14).fill(-99),ib=new Array(14).fill(-99);
+  for(let i=0;i<NBn;i++){const x=f(i);let v=-66-7*Math.log2(x/200)*.5;const h=Math.round(x/f0);if(h>=1&&h<=24&&Math.abs(x-h*f0)<x*.04)v+=10;
+   v+=16*gau(x,550*vib,.35)+14*gau(x,1500,.4)+11*gau(x,2900,.35)+8*gau(x,4200,.3);v-=14*(x<120);v+=3*Math.sin(t*3+i*.2);voc.push(Math.max(-90,v));
+   let q=-44-9*Math.log2(x/100)*.8+8*gau(x,250,.5)+10*gau(x,1100,.6)+8*gau(x,2400,.5)+6*gau(x,6500,.6)+2.5*Math.sin(t*2+i*.31);inst.push(Math.max(-90,q))}
+  const C=[140,200,280,400,560,800,1100,1600,2300,3200,4500,6300,9000,12500];
+  for(let k=0;k<14;k++){const idx=Math.round(Math.log(C[k]/20)/Math.log(1000)*NBn-.5);vb[k]=voc[idx];ib[k]=inst[idx];const ov=Math.max(0,Math.min(1,((vb[k]+90)/60)*((ib[k]+90)/60)*2.0-.62));hits[k]=ov}
+  const cut=hits.map((h,k)=>-Math.min(P.depth*P['c'+k]/10,P.pocket/10*P.depth*h*1.25)*(P.power>.5?1:0));
+  for(let i=0;i<NBn;i++){let c=0;for(let k=0;k<14;k++)c+=cut[k]*gau(f(i),C[k],.22);out.push(inst[i]+c)}
+  onState({sampleRate:48000,params:Object.assign({},P),sidechain:true,vocSpectrum:voc,instSpectrum:inst,outSpectrum:out,cut,hit:hits,voc:-20,delta:false,deltaBand:-1,presetName:curName})},40)})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="chT" x="-4%" y="-20%" width="108%" height="140%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
+ <feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="n"/>
+ <feDisplacementMap in="d1" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="21" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -5.4" result="m"/>
+ <feComposite in="d2" in2="m" operator="in"/>
+</filter>
+<filter id="chS" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="w"/>
+ <feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.0" numOctaves="2" seed="13" result="n"/>
+ <feDisplacementMap in="d1" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d2"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="31" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -3.9" result="m"/>
+ <feComposite in="d2" in2="m" operator="in"/>
+</filter>
+<filter id="chK" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="17" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 0 0 0 -3.2" result="m"/>
+ <feComposite in="d" in2="m" operator="in"/>
+</filter>
+<filter id="chG" x="0" y="0" width="1032" height="520" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="6" result="w"/>
+ <feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="15" result="n"/>
+ <feDisplacementMap in="d1" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<mask id="mStreak" maskUnits="userSpaceOnUse" x="0" y="0" width="1032" height="520"><image id="imStreak" x="0" y="0" width="1032" height="520" preserveAspectRatio="none"/></mask>
+<mask id="mSpeck" maskUnits="userSpaceOnUse" x="0" y="0" width="1032" height="520"><image id="imSpeck" x="0" y="0" width="1032" height="520" preserveAspectRatio="none"/></mask>
+</defs></svg>
+<script>
+// ---- chalk textures (static canvases -> masks) ----
+(()=>{let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const mk=(f)=>{const c=document.createElement('canvas');c.width=1032;c.height=520;const g=c.getContext('2d');f(g);return c.toDataURL()};
+ // sideways chalk: long soft horizontal streaks, gaps where the paper tooth skips
+ // side-of-chalk: pressure map (wide strokes, tapered, accumulate) x paper-tooth height map -> pigment only where pressure beats the surface height
+ const streak=(()=>{const W=1032,H=520,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const pc=document.createElement('canvas');pc.width=W;pc.height=H;const p=pc.getContext('2d');p.fillStyle='#000';p.fillRect(0,0,W,H);p.globalCompositeOperation='lighter';p.lineCap='round';
+  const AN=[0,Math.PI/2,Math.PI/4,-Math.PI/4,Math.PI/6,-Math.PI/3,Math.PI/2.4];
+  for(let q=0;q<520;q++){const cx=rnd()*1100-30,cy=rnd()*560-20,an=(rnd()<.8?AN[Math.floor(rnd()*AN.length)]:rnd()*Math.PI)+(rnd()-.5)*.3,L=110+rnd()*220,n=2+Math.floor(rnd()*3),dx=Math.cos(an),dy=Math.sin(an),wd=4+rnd()*6,pr=.18+rnd()*.35;
+   for(let k=0;k<n;k++){const off=(k-n/2)*wd*.8,ox=cx-dy*off,oy=cy+dx*off,ex=ox+dx*L,ey=oy+dy*L,gr=p.createLinearGradient(ox,oy,ex,ey),a=pr*(.7+rnd()*.5)*.32;
+    gr.addColorStop(0,`rgba(255,255,255,${a*.25})`);gr.addColorStop(.18,`rgba(255,255,255,${a})`);gr.addColorStop(.8,`rgba(255,255,255,${a*.8})`);gr.addColorStop(1,`rgba(255,255,255,${a*.1})`);
+    p.strokeStyle=gr;p.lineWidth=wd;p.beginPath();p.moveTo(ox,oy);p.lineTo(ex,ey);p.stroke();for(let t=0;t<4;t++){const so=(rnd()-.5)*wd,sx=ox-dy*so,sy=oy+dx*so,l0=rnd()*.3,l1=.5+rnd()*.5;p.strokeStyle=`rgba(255,255,255,${a*(.25+rnd()*.35)})`;p.lineWidth=.8+rnd()*1.6;p.beginPath();p.moveTo(sx+dx*L*l0,sy+dy*L*l0);p.lineTo(sx+dx*L*l1,sy+dy*L*l1);p.stroke()}}}
+  const bc=document.createElement('canvas');bc.width=W;bc.height=H;const b=bc.getContext('2d');b.filter='blur(1.4px)';b.drawImage(pc,0,0);
+  const pd=b.getImageData(0,0,W,H).data;
+  // paper tooth: 3 octaves of random relief
+  const oct=(sc)=>{const w=Math.ceil(W/sc)+2,h=Math.ceil(H/sc)+2,r=new Float32Array(w*h);for(let i=0;i<r.length;i++)r[i]=rnd();return (x,y)=>{const fx=x/sc,fy=y/sc,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,a=r[iy*w+ix],b2=r[iy*w+ix+1],c2=r[(iy+1)*w+ix],d=r[(iy+1)*w+ix+1];return (a*(1-tx)+b2*tx)*(1-ty)+(c2*(1-tx)+d*tx)*ty}};
+  const o1=oct(1.2),o2=oct(3),o3=oct(9),im=g.createImageData(W,H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,pr=pd[i]/255,h=.4*rnd()+.4*o1(x,y)+.2*o2(x,y),v=pr*1.7+(h-.5)*.8+.02,m=v<.25?0:v>.6?1:(v-.25)/.35,u=m*m*(3-2*m);
+   const k=Math.round((.6+.4*u)*255);im.data[i]=im.data[i+1]=im.data[i+2]=k;im.data[i+3]=255}
+  g.putImageData(im,0,0);const c2=document.createElement('canvas');c2.width=W;c2.height=H;const g2=c2.getContext('2d');g2.filter='blur(1.1px)';g2.drawImage(c,0,0);g2.filter='none';const gd=g2.getImageData(0,0,W,H),dd=gd.data;for(let i=0;i<dd.length;i+=4){const f=.8+.3*rnd()+.12*o1((i>>2)%W,((i>>2)/W)|0);dd[i]=dd[i+1]=dd[i+2]=Math.min(255,dd[i]*f)}g2.putImageData(gd,0,0);return c2.toDataURL()})();
+ // line chalk: mostly solid with pin-hole grain
+ const speck=mk(g=>{g.fillStyle='#fff';g.fillRect(0,0,1032,520);
+  for(let i=0;i<26000;i++){g.fillStyle='rgba(0,0,0,'+(.35+rnd()*.6)+')';const r=.4+rnd()*1.1;g.beginPath();g.arc(rnd()*1032,rnd()*520,r,0,6.3);g.fill()}
+  for(let i=0;i<260;i++){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(rnd()*1032,rnd()*520,3+rnd()*9,1+rnd()*1.5)}});
+ document.getElementById('imStreak').setAttribute('href',streak);document.getElementById('imSpeck').setAttribute('href',speck)})();
+// ---- re-layer the graph: static chalk lines behind, live curves in masked groups ----
+(()=>{const svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg',box=svg.parentNode;
+ const live=new Set([...(window.cols||[]),gVoc,gInst,gOut,gCut,gDepth,depthTxt,gCap,...(window.dots||[]),nowTxt,dtaTxt,tipBg,tipTxt]);
+ const back=document.createElementNS(NS,'svg');back.setAttribute('viewBox','0 0 1032 520');back.setAttribute('width','1032');back.setAttribute('height','520');
+ back.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none';
+ const gb=document.createElementNS(NS,'g'),gl=document.createElementNS(NS,'g');gl.setAttribute('filter','url(#chG)');back.append(gb,gl);
+ for(const e of [...svg.children]){if(live.has(e))continue;(e.tagName==='rect'?gb:gl).appendChild(e)}
+ box.insertBefore(back,box.firstChild);
+ const mkg=(a)=>{const g=document.createElementNS(NS,'g');for(const k in a)g.setAttribute(k,a[k]);return g};
+ const gFill=mkg({mask:'url(#mStreak)'}),gStroke=mkg({mask:'url(#mSpeck)'}),gD=mkg({mask:'url(#mSpeck)'});
+ // fill-only originals, stroke-only twins that mirror 'd'
+ const twin=(el)=>{const t=document.createElementNS(NS,'path');t.setAttribute('fill','none');t.setAttribute('stroke',el.getAttribute('stroke'));t.setAttribute('stroke-width',el.getAttribute('stroke-width'));t.setAttribute('stroke-linejoin','round');
+  el.setAttribute('stroke','none');const o=el.setAttribute.bind(el);el.setAttribute=(k,v)=>{o(k,v);if(k==='d')t.setAttribute('d',v)};return t};
+ const tv=twin(gVoc),ti=twin(gInst),tc=twin(gCut);
+ svg.insertBefore(gFill,svg.firstChild);gFill.append(gVoc,gInst,gCut);
+ svg.appendChild(gStroke);gStroke.append(tv,ti,tc,gOut,gDepth,gCap);
+ svg.appendChild(gD);for(const d of window.dots)gD.appendChild(d);gD.append(depthTxt,nowTxt,dtaTxt);
+ svg.append(tipBg,tipTxt);
+ gOut.setAttribute('stroke-linecap','round');
+})();
+</script>
+</body></html>
